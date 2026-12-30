@@ -21,9 +21,9 @@ The paper's link is on the [front page of this repository](https://github.com/da
 
 This partial formalization proves ten of the fourteen main theorems of version 1 of the paper directly in Lean 4 with Mathlib, using only Lean's three standard axioms and with no external literature results or computer checks assumed:
 
-- **Section 1 (Planar headline theorem):** Theorem 1.1 (`thm_main_planar`), including both the critical-angle projection and parallelotope rigidity bounds for every chromatic number `q >= 2` and sharpness for `q = 3` and `q >= 5`.
+- **Section 1 (Planar headline theorem):** Theorem 1.1 (`thm_main_planar`), giving projection and parallelotope rigidity bounds for every chromatic number `q >= 2` above the sufficient angle thresholds `t_q` (`0°`, `45°`, `360°/7`, `54°`, `60°`; exact for `q = 2, 3` and `q >= 5`, with the exact four-color threshold open in version 1) under the fiber-angle (`phi > t_q`, `phi <= 90°`) and restricted normal-arc (`90° + eta`) hypotheses of Theorem 1.1, together with sharpness for `q = 3` and `q >= 5`.
 - **Part I (Planar kernels — complete):** Theorem 3.1 (`thm_circumference`), Theorem 3.2 (`thm_orthant_width`), Theorem 3.3 (`thm_sixty`), Theorem 3.4 (`thm_measure`), and Theorem 3.5 (`thm_chromatic`).
-- **Part II (Three-dimensional and higher-dimensional kernels — partial):** Theorem 10.1 (`thm_closed_cap`, all four parts including binary-cube towers), Theorem 10.2 (`thm_eight_colors`), Theorem 10.3 (`thm_quadratic`), and Theorem 10.7 (`thm_matching`).
+- **Part II (Three-dimensional and higher-dimensional kernels — partial):** Theorem 10.1 (`thm_closed_cap`, all three parts including binary-cube towers), Theorem 10.2 (`thm_eight_colors`), Theorem 10.3 (`thm_quadratic`), and Theorem 10.7 (`thm_matching`).
 
 **Not formalized in this release:**
 
@@ -43,7 +43,7 @@ All fourteen main theorems and their exact status are mapped in [CLAIM_MAP.tsv](
 
        bash scripts/check.sh
 
-   It builds the entire Lean library, verifies that no source file contains open proofs or custom axioms, runs `PrintAxioms.lean` on all ten proved main theorems, and prints:
+   It builds the entire Lean library, scans all source files for forbidden tokens and custom axiom declarations, checks the axiom dependencies of all ten proved main theorems via `PrintAxioms.lean`, and prints:
 
        PASS: Build, source scan, and axiom check for all 10 proved main theorems.
 
