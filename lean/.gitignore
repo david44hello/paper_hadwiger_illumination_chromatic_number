@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.olean.server
+*.olean.private
+*.ilean
+*.c
+*.log
