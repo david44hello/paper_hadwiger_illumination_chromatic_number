@@ -55,11 +55,12 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Hadwiger's illumination conjecture says that the boundary of every convex body in $\mathbb{R}^d$ can be illuminated by at most $2^d$ directions, and that only parallelotopes need all $2^d$. We prove it for classes of convex bodies that have a projection onto an $n$-polytope $B$ with at most $2^n$ vertices, where the kernel of the projection has dimension two or three. The conditions concern the fibers over the vertices of $B$ and the outward normals over the rest of $B$. If the directions at each vertex of $B$ have to do their work alone, then these normals, restricted to the kernel, may fill arcs of length less than $90^\circ$ in dimension two and, if for example the fibers over the vertices are parallelepipeds, caps of radius less than $\arcsin\sqrt{3/7}$ in dimension three. We let the directions at neighboring vertices work together, and we determine how much is gained. In the worst case, the answer depends on the chromatic number $q$ of the graph of $B$. For planar kernels there is a gain for all graphs of chromatic number $q$ if all angles of the fibers over the vertices are larger than a critical angle. This angle is $0^\circ$, $45^\circ$ and $54^\circ$ for $q=2,3,5$ and $60^\circ$ for all $q\ge 6$. For $q=4$ it lies between $45^\circ$ and $360^\circ/7$. For three-dimensional kernels and such parallelepipeds there is always a gain. Its worst case has order $q^{-4}$, and for complete graphs the order is $q^{-2}$. We also construct polytopes for which this method cannot give more, although few directions illuminate them, and we treat kernels of high dimension. The conjecture remains open in general.\footnotemark[2]
+Hadwiger's illumination conjecture says that the boundary of every convex body in $\mathbb{R}^d$ can be illuminated by at most $2^d$ directions, and that only parallelotopes need all $2^d$. We prove it for classes of convex bodies that have a projection onto an $n$-polytope $B$ with at most $2^n$ vertices, where the kernel of the projection has dimension two or three. The conditions concern the fibers over the vertices of $B$ and the outward normals over the rest of $B$. If the directions at each vertex of $B$ have to do their work alone, then these normals, restricted to the kernel, may fill arcs of length less than $90^\circ$ in dimension two and, if for example the fibers over the vertices are parallelepipeds, caps of radius less than $\arcsin\sqrt{3/7}$ in dimension three. We let the directions at neighboring vertices work together, and we determine how much is gained. In the worst case, the answer depends on the chromatic number $q$ of the graph of $B$. For planar kernels there is a gain for all graphs of chromatic number $q$ if all angles of the fibers over the vertices are larger than a critical angle. This angle is $0^\circ$, $45^\circ$, $360^\circ/7$ and $54^\circ$ for $q=2,3,4,5$ and $60^\circ$ for all $q\ge 6$. For $q=4$, the proof that there is no gain at the critical angle is computer-assisted. It ends with a finite search, which the paper specifies in full. For three-dimensional kernels and such parallelepipeds there is always a gain. Its worst case has order $q^{-4}$, and for complete graphs the order is $q^{-2}$. We also construct polytopes for which this method cannot give more, although few directions illuminate them, and we treat kernels of high dimension. The conjecture remains open in general.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/SZVTR.FMLKG}{mathpreprints.org/SZVTR.FMLKG} and \href{https://github.com/david44hello/paper_hadwiger_illumination_chromatic_number/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-29, 17:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25763964}{doi:10.5281/zenodo.25763964} (latest \href{https://doi.org/10.5281/zenodo.25763963}{25763963}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hadwiger_illumination_chromatic_number/tree/v1}{GitHub v1}
+\item \textbf{2026-12-30, 00:45 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25773119}{doi:10.5281/zenodo.25773119} \textperiodcentered{} \href{https://github.com/david44hello/paper_hadwiger_illumination_chromatic_number/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_hadwiger_illumination_chromatic_number/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -97,8 +98,8 @@ absolute constant $C$.
 chromatic number $q$ of the graph & $2$ & $3$ & $4$ & $5$ & $\ge 6$\\
 \midrule
 \multicolumn{6}{@{}l}{\emph{Planar kernel. One vertex alone: arcs shorter than $90^\circ$}}\\[1pt]
-angles $\varphi$ of the vertex fibers must exceed & $0^\circ$ & $45^\circ$ & $360^\circ/7$ (suffices) & $54^\circ$ & $60^\circ$\\
-worst-case gain in the length of the arc & $\asymp\varphi$ & $\asymp\varphi-45^\circ$ & $\gtrsim\varphi-360^\circ/7$ & $\asymp\varphi-54^\circ$ & $\asymp(\varphi-60^\circ)/q$\\
+angles $\varphi$ of the vertex fibers must exceed & $0^\circ$ & $45^\circ$ & $360^\circ/7$ & $54^\circ$ & $60^\circ$\\
+worst-case gain in the length of the arc & $\asymp\varphi$ & $\asymp\varphi-45^\circ$ & $\asymp\varphi-360^\circ/7$ & $\asymp\varphi-54^\circ$ & $\asymp(\varphi-60^\circ)/q$\\
 \midrule
 \multicolumn{6}{@{}l}{\emph{Three-dimensional kernel, one vector in each open orthant. One vertex alone: inradius $\sqrt{3/7}$}}\\[1pt]
 worst-case gain in the inradius & \multicolumn{5}{c}{between $10^{-80}q^{-4}$ and $Cq^{-4}$}\\
@@ -107,7 +108,7 @@ gain for the complete graph $K_q$ & \multicolumn{5}{c}{$\asymp q^{-2}$}\\
 \end{tabular}
 \caption{How much is gained if the directions at the two ends of every edge of a graph work together. For a convex body that
 projects onto a polytope $B$, the graph is the graph of $B$. The worst case is taken over all finite graphs with chromatic number $q$, for lists of
-four directions in the plane and eight directions in dimension three. The symbols $\asymp$ and $\gtrsim$ hide absolute constants.}\label{tab:laws}
+four directions in the plane and eight directions in dimension three. The symbol $\asymp$ hides absolute constants. For $q=4$ the upper bound for the gain, and with it the critical angle, is computer-assisted.}\label{tab:laws}
 \end{table}
 
 \subsection*{Projections onto polytopes}
@@ -154,7 +155,7 @@ polygon it is the interior angle. We put
   t_5=54^\circ,\qquad t_q=60^\circ\quad(q\ge 6).
 \]
 
-For $q\ne 4$ the next theorem shows that $t_q$ is the \emph{critical angle} for $q$ colors: above $t_q$ the lists of
+The next theorem shows that $t_q$ is the \emph{critical angle} for $q$ colors: above $t_q$ the lists of
 neighboring vertices always gain something over the value $90^\circ$ of one list, uniformly for all graphs with chromatic number $q$, and at $t_q$ (for $q\ge 3$) they do not.
 
 \needspace{7\baselineskip}
@@ -170,8 +171,8 @@ that at every extreme point of $K$ over a nonvertex of $B$ the normalized nonzer
 restrictions of the outward normals to $E$ lie in an arc of length at most
 $90^\circ+\eta$. Then $I(K)\le 4v$. If $v\le 2^n$, then
 $I(K)\le 2^{n+2}$, with equality if and only if $K$ is a parallelotope.
-\item[(b)] For $q=3$ and for every $q\ge 5$ the angle $t_q$ is best possible for lists of four
-directions: for every $\delta>0$ there are a finite graph $G$ with chromatic number $q$ and planar convex
+\item[(b)] For every $q\ge 3$ the angle $t_q$ is best possible for lists of four
+directions (for $q=4$ the proof is computer-assisted): for every $\delta>0$ there are a finite graph $G$ with chromatic number $q$ and planar convex
 bodies $C_u$, one for each vertex $u$ of $G$, with all angles at least
 $t_q$, such that for every choice of four unit vectors illuminating $C_u$ at each
 vertex $u$, the union of the two lists at the ends of some edge misses an open arc
@@ -179,11 +180,15 @@ of length $90^\circ-\delta$.
 \end{enumerate}
 \end{theorem}
 
-For four colors, the critical angle lies between $45^\circ$ and $360^\circ/7$, and we do not know its
-value. Theorem~\ref{thm:main-planar} is a part of Theorems~\ref{thm:sixty} and~\ref{thm:chromatic}, which
+Theorem~\ref{thm:main-planar} is a part of Theorems~\ref{thm:sixty} and~\ref{thm:chromatic}, which
 also give the size of the gain $\eta$ (see Table~\ref{tab:laws}). If the vertex fibers are parallelograms without a lower bound for their angles,
 then a gain is possible if and only if the graph is bipartite, and its exact worst-case value depends on
 the length of a longest cycle (Theorem~\ref{thm:circumference}).
+
+The case $q=4$ needs the longest proof, and Part~\ref{part:four} is devoted to it. There we prove that the worst-case gain lies between $\frac{1}{9}(\varphi-360^\circ/7)$ and
+$\varphi-360^\circ/7$ for all $\varphi$ with $360^\circ/7<\varphi\le 90^\circ$ (Theorem~\ref{thm:main-four}). The lower bound, and with it part~(a) for $q=4$, is proved by hand. The proof that nothing is
+gained at $360^\circ/7$, and with it part~(b) for $q=4$, is computer-assisted. We reduce the statement by hand to a finite search, and a computer
+carried out the search (Proposition~\ref{prop:64-exhaustion}). Theorem~\ref{thm:illumination} improves the bound $4v$ if groups of vertices of $B$ can be illuminated together.
 
 \subsection*{Three-dimensional kernels}
 Let $K$ project along $E\cong\R^3$. We call a three-dimensional vertex fiber
@@ -234,7 +239,7 @@ Theorem~\ref{thm:matching} concerns kernels of high dimension.
 
 \subsection*{What remains open}
 The conjecture remains open in general, also for the bodies considered here if the normals over the nonvertices of $B$ fill
-larger arcs or caps. We do not know the critical angle for four colors, and we do not know whether the
+larger arcs or caps. For $2\le q\le 6$ we know the worst-case gain above the critical angle only up to constant factors, and we do not know whether the
 exponent $4$ persists for kernels of dimension $r\ge 4$.
 
 \subsection*{Relation to other work}
@@ -250,13 +255,14 @@ B\"or\"oczky and Wintsche~\cite{BoroczkyWintsche2003}). We include a short proof
 \subsection*{Organization}
 Section~\ref{sec:idea} explains the main ideas. Part~\ref{part:planar} (Sections~\ref{sec:results2}
 to~\ref{sec:chromatic}) treats planar kernels, and Part~\ref{part:three} (Sections~\ref{sec:results3}
-to~\ref{sec:matching}) treats kernels of dimension three and higher. Each part begins with its definitions
-and the full statements of its theorems. The two parts can be read independently, except that
-Lemma~\ref{lem:basic} takes three facts from Part~\ref{part:planar}. The proofs use standard tools:
+to~\ref{sec:matching}) treats kernels of dimension three and higher. Part~\ref{part:four} (Sections~\ref{sec:four-results}
+to~\ref{sec:sixtyfour}) determines the critical angle for four colors. Each part begins with its definitions
+and the full statements of its theorems. The first two parts can be read independently, except that
+Lemma~\ref{lem:basic} takes three facts from Part~\ref{part:planar}. Part~\ref{part:four} uses the definitions of Section~\ref{sec:results2} and two lemmas of Section~\ref{sec:prelim2}. The proofs use standard tools:
 separation and compactness, the theorems of Minkowski and Carath\'eodory, volume comparison, the elimination of variables from
 linear inequalities, union bounds for independent random choices, Vitali's covering argument, and spherical polynomials. The
 theorem of Danzer and Gr\"unbaum~\cite{DanzerGrunbaum1962} on $2^d$ pairwise antipodal points and the planar
-case of the conjecture are proved in Section~\ref{sec:prelim2}. No computer calculations are used.
+case of the conjecture are proved in Section~\ref{sec:prelim2}. The only computer calculation is the finite search in Proposition~\ref{prop:64-exhaustion}.
 
 \section{Idea of the proofs}\label{sec:idea}
 
@@ -276,6 +282,15 @@ $54^\circ,54^\circ,72^\circ$ for $q=5$, and an equilateral one for $q\ge 6$. Eve
 $q\ge 7$ and every vertex gets the same equilateral triangle, then the missed arcs would give a coloring with six colors, which is impossible. For $q\le 6$ we put many rotated copies of the triangle into each color
 class. Then three or six rotated copies of each $U_i$ cover the circle. For $q=3$ and $q=6$ it follows that each $U_i$ has measure greater than $360^\circ/q$, because the circle is connected, so the $U_i$ are not disjoint. For $q=5$ we count on
 regular $20$-gons instead: each $U_i$ contains at least four of the $20$ vertices, so five disjoint sets $U_i$ would cover the circle, which contradicts its connectedness.
+
+\subsection*{Four colors}
+For $q=4$ and the angle $360^\circ/7$, we do not know a single triangle whose rotated copies give the obstruction. Suppose that four disjoint open sets
+$U_1,\dots,U_4$ work at this angle. We test them with three families of polygons that have two or three sharp corners. This gives three conditions on each single set $U_i$ (Section~\ref{sec:obstruction}). The conditions are
+stable: if four sets satisfy them for an angle greater than $\frac{9}{16}\cdot 90^\circ$ and at most $\frac{4}{7}\cdot 90^\circ=360^\circ/7$, then they also satisfy them for slightly smaller angles. So we can follow such sets down to the infimum of the
+possible angles. A periodic greedy walk on the circle describes each $U_i$ by a few points, and counting on grids of $28$ points leaves
+three combinatorial types. If the infimum were strictly between the two angles, then a cycle of tight linear inequalities would force it to be a rational multiple of $90^\circ$ with a small denominator, and the
+one remaining case is excluded by hand. So the infimum could only be $\frac{9}{16}\cdot 90^\circ$. There the conditions pass to a grid of $64$ points, and a computer search shows that the finite problem
+that we obtain has no solution.
 
 \subsection*{Three dimensions}
 The regular hexagonal bipyramid with unit vertices has inradius $\sqrt{3/7}$, and this value is attained only in the directions of its twelve facet
@@ -577,8 +592,9 @@ $\Delta_3(\varphi)=\Theta(\varphi-45)$ for $45<\varphi\le 90$. If $G_B$
 is $3$-colorable, $45<\varphi\le 90$, and $\alpha<90+c(\varphi-45)$,
 then $I(K)\le 4v-m$, with $I(K)\le 2^{n+2}$ and parallelotope rigidity
 whenever $v\le 2^n$.
-\item[(c)] \emph{Four colors (a gain above $360/7^\circ$):}
-For $360/7<\varphi\le 90$, $\Delta_4(\varphi)\ge c(\varphi-360/7)$. If
+\item[(c)] \emph{Four colors (exact transition at $\varphi_4=360/7^\circ$):}
+$\Delta_4(\varphi)=0$ for $0<\varphi\le 360/7$ and
+$(\varphi-360/7)/9\le\Delta_4(\varphi)\le\varphi-360/7$ for $360/7<\varphi\le 90$. If
 $G_B$ is $4$-colorable, $360/7<\varphi\le 90$, and
 $\alpha<90+c(\varphi-360/7)$, then $I(K)\le 4v-2m$, with
 $I(K)\le 2^{n+2}$ and parallelotope rigidity whenever $v\le 2^n$.
@@ -604,19 +620,17 @@ over graphs; they do not imply lower bounds on the ambient illumination
 number $I(K)$ by other (non-transversal) lights. Together,
 Theorems~\ref{thm:sixty}(a) and~\ref{thm:chromatic} determine the exact
 critical angle $\varphi_q:=\inf\{\varphi>0:\Delta_q(\varphi)>0\}$ for
-every chromatic number except $q=4$: $\varphi_2=0^\circ$,
-$\varphi_3=45^\circ$, $\varphi_5=54^\circ$, and $\varphi_q=60^\circ$
-for all $q\ge 6$ (these are the numbers $t_q$ of Section~\ref{sec:intro}), while
-$\varphi_4\in[45^\circ,360/7^\circ]$
-($360/7^\circ\approx 51.43^\circ$; note that already at $\varphi=45^\circ$
-a common right isosceles triangle forces $\Delta_4(45)=0$, as shown in
-Section~\ref{sec:chromatic}).
+every chromatic number: $\varphi_2=0^\circ$,
+$\varphi_3=45^\circ$, $\varphi_4=360/7^\circ\approx 51.43^\circ$, $\varphi_5=54^\circ$, and $\varphi_q=60^\circ$
+for all $q\ge 6$ (these are the numbers $t_q$ of Section~\ref{sec:intro}). The equation $\Delta_4(\varphi)=0$ for
+$\varphi\le 360/7$ and the upper bound for $\Delta_4$ in Theorem~\ref{thm:chromatic}(c) are proved in Part~\ref{part:four} with the help of a computer. The lower bound $(\varphi-360/7)/9$ is proved by hand in Section~\ref{sec:positive}. Everything else in
+Theorem~\ref{thm:chromatic} is proved by hand, too.
 \end{remark}
 
 \section{Preliminaries from convex geometry}\label{sec:prelim2}
 
 We collect the facts from convex geometry that are used in Part~\ref{part:planar}.
-Lemma~\ref{lem:prelim-illum} is also used in Part~\ref{part:three}.
+Lemma~\ref{lem:prelim-illum} is also used in Parts~\ref{part:three} and~\ref{part:four}, and Lemma~\ref{lem:product}(a) is also used in Part~\ref{part:four}.
 
 \begin{lemma}[Illumination, Danzer--Gr\"unbaum, and planar boundary savings]\label{lem:prelim-illum}
 Let $K\subset\R^d$ ($d\ge 1$) be a convex body.
@@ -796,7 +810,7 @@ that for all sufficiently small $\eta>0$, the two directions
 $u-\eta a$ and $-u-\eta a$ relatively illuminate the compact set
 $F\setminus U_0$ in $F$ (normalizing them gives unit rays arbitrarily
 close to $\pm u$; moreover, for any planar body $C\subset\R^2$ that is
-not a parallelogram, running the exact same good-face choice in $E$
+not a parallelogram, running the same good-face choice in $E$
 alone with relative incompatibility in $C$ yields a single relative
 light $w_0\in E$ for $C_{-a}$ and two relative rays $u-\eta a,-u-\eta a$
 for $C\setminus U_0$, giving a three-ray illuminating list for $C$).
@@ -2323,7 +2337,8 @@ of Theorem~\ref{thm:measure}.
 
 \section{Exact chromatic phase transitions and parallelotope rigidity}\label{sec:chromatic}
 
-We now prove all five parts of Theorem~\ref{thm:chromatic}. Throughout,
+We now prove Theorem~\ref{thm:chromatic}, except for the values of $\Delta_4$ in part~(c), which are the subject of Part~\ref{part:four}. For
+four colors we show here that there is a gain above $360/7^\circ$ with an absolute constant $c$, and we prove the statements on $I(K)$. Throughout,
 the projection and matching bounds follow by invoking
 Lemma~\ref{lem:tilt2}(b)--(c) once the required joint edge gaps (and
 common covers on matched compatible pairs) are established; at
@@ -2825,7 +2840,7 @@ hexagon $P_\varepsilon$ of Section~\ref{subsec:sixty-main} allows any
 illuminating list to be shifted by $\le\varepsilon/2$ plus arbitrarily
 little per ray to illuminate the equilateral triangle, yielding
 $\Delta_6(\varphi)\le\varepsilon=\varphi-60$. This completes the proof
-of Theorem~\ref{thm:chromatic}.
+of Theorem~\ref{thm:chromatic}, except for the values of $\Delta_4$ in part~(c), which are proved in Part~\ref{part:four}.
 
 
 \part{Kernels of dimension three and higher}\label{part:three}
@@ -4919,7 +4934,7 @@ oriented edge $e=[p,q]$ of each pair, place the polytopes
 \]
 and over the opposite edge $-e=[-p,-q]$ place their exact reflections
 $\{(1-t_i)(-p)+t_i(-q)\}\times L^i D(-u_i)$ (since $-D(u_i)=D(-u_i)$).
-Since $\{u_1,\dots,u_N\}$ is antipodal, $-e$ tests the exact same set
+Since $\{u_1,\dots,u_N\}$ is antipodal, $-e$ tests the same set
 of directions. Define $K$ to be the convex hull of all vertex sets
 $\{p\}\times P_p$ and all edge placements. Then $K$ is a full-dimensional
 centrally symmetric polytope projecting onto $B$.
@@ -5568,7 +5583,7 @@ set $D_{1-i}$, separated across colors $0,1$ via
 Theorem~\ref{thm:fourth-power}(a) at $q=2$. This gives
 $I(K)\le 8v+5b-2a$. When $B$ is bipartite (a two-list cover with $b=0$
 whose colors form a proper $2$-coloring of $B$) at the larger graph
-margin $T=\max(10^{-10}/(d+1),\,10^{-40}/4)$, use the exact same
+margin $T=\max(10^{-10}/(d+1),\,10^{-40}/4)$, use the same
 assignment of $D_0,D_1$ by bipartition color, separating ordinary
 positive-dimensional edges by greedy $d$-degeneracy ordering (as in
 Theorem~\ref{thm:rigidity}(a)) whenever $10^{-10}/(d+1)$ wins (or by
@@ -5850,7 +5865,7 @@ Lemma~\ref{lem:basic}(b).
 
 \section{Compatible matchings, large caps and kernels of high dimension}\label{sec:matching}
 
-In this final section we prove Theorem~\ref{thm:matching}.
+In this section we prove Theorem~\ref{thm:matching}.
 
 \begin{lemma}[Common open-orthant transversal for two bases in $\R^r$]\label{lem:common-trans}
 Given any two bases $A=(A_1,\dots,A_r)$ and $B=(B_1,\dots,B_r)$ of
@@ -5972,6 +5987,2388 @@ $v\le(2-\delta)2^n$, part~(a) gives
 for all $r\ge r_0(\beta,\delta)$.
 \end{proof}
 
+
+
+\part{The critical angle for four colors}\label{part:four}
+
+\section{Four colors: results}\label{sec:four-results}
+
+This part proves the statements about $\Delta_4$ in Theorem~\ref{thm:chromatic}(c) and extends the bound for $I(K)$ to larger groups of vertices. We use
+the notation of Section~\ref{sec:results2}, but we write angles with the symbol ${}^\circ$ again, because several other units of length appear. A planar convex body
+is called \emph{$\varphi$-admissible} if it has minimum light angle at least $\varphi$.
+
+\begin{theorem}[Exact four-color transition and linear order of the gain]\label{thm:main-four}
+For all angles $\varphi\in(0,90^\circ]$,
+\begin{align*}
+  \Delta_4(\varphi) &= 0 &&\text{for } 0<\varphi\le\frac{360^\circ}{7},\\
+  \frac{1}{9}\!\left(\varphi-\frac{360^\circ}{7}\right)
+  \le \Delta_4(\varphi) &\le \varphi-\frac{360^\circ}{7}
+  &&\text{for } \frac{360^\circ}{7}<\varphi\le 90^\circ.
+\end{align*}
+In particular, the critical angle $\varphi_4$ of Remark~\ref{rem:scope} is $360^\circ/7=51\frac{3}{7}^\circ$, and
+$\Delta_4(\varphi)=\Theta(\varphi-\varphi_4)$ on $(\varphi_4,90^\circ]$.
+\end{theorem}
+
+The bounds show that $\Delta_4(\varphi)$ has the exact order $\varphi-360^\circ/7$ above the critical angle. We do not know the best constants.
+The next theorem uses the slope $1/9$. A set $S\subseteq\vertset(B)$ of
+vertices of a polytope $B$ is called \emph{compatible} in $B$ if a single
+direction illuminates every vertex $p\in S$ in $B$.
+
+\begin{theorem}[Compatible groups of vertices and parallelotope rigidity]\label{thm:illumination}
+Let $K\subset\R^{n+2}$ ($n\ge 1$) be a compact convex body with
+nonempty interior projecting linearly along a Euclidean plane
+$E\cong\R^2$ onto an $n$-polytope $B$ with $v$ vertices. Assume that:
+\begin{enumerate}
+  \item every vertex fiber $K_p$ ($p\in\vertset(B)$) has nonempty
+  interior in its plane and is $\varphi$-admissible for a fixed
+  $\varphi\in(360^\circ/7,90^\circ]$;
+  \item at every extreme point of $K$ projecting to a nonvertex of
+  $B$, the normalized nonzero restrictions to $E$ of the outward
+  normals of $K$ lie in a closed circular arc of angular width at most
+  $\alpha$, for a fixed
+  \[
+    \alpha < 90^\circ + \frac{1}{9}\!\left(\varphi-\frac{360^\circ}{7}\right)
+  \]
+  (the empty family of nonzero restrictions is allowed).
+\end{enumerate}
+Then:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Compatible-group illumination bound.} Let
+  $S_1,\dots,S_m\subseteq\vertset(B)$ be pairwise disjoint compatible
+  subsets of $B$ with $|S_j|\ge 2$, and suppose the induced subgraph
+  of $G_B$ on the remaining $v_0:=v-\sum_{j=1}^m|S_j|$ vertices is
+  $4$-colorable. Then
+  \[
+    I(K)\le 4v_0+\sum_{j=1}^m k(S_j),
+  \]
+  where one may take $k(S)=7$ for every $S$; $k(S)=6$ whenever
+  $3|S|\max(0,60^\circ-\varphi)<60^\circ$ (in particular for every
+  compatible pair $|S|=2$ throughout $\varphi>360^\circ/7$); and
+  $k(S)=5$ whenever $3|S|\max(0,72^\circ-\varphi)<72^\circ$ (in
+  particular for every compatible pair $|S|=2$ when $\varphi>60^\circ$).
+  In particular, if $G_B$ is $4$-colorable and $B$ has a compatible matching of size $m$
+  (Section~\ref{subsec:setting}; the pairs need not be edges), then $I(K)\le 4v-2m$ (and
+  $I(K)\le 4v-3m$ if $\varphi>60^\circ$).
+  \item[\textup{(b)}] \emph{Hadwiger bound and parallelotope rigidity.}
+  If $G_B$ is $4$-colorable and $v\le 2^n$, then
+  \[
+    I(K)\le 2^{n+2},
+  \]
+  with equality if and only if $K$ is an $(n+2)$-dimensional
+  parallelotope.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Which part of the proof uses a computer}
+The lower bound in Theorem~\ref{thm:main-four} and all of Theorem~\ref{thm:illumination} are proved by hand in Sections~\ref{sec:positive}
+and~\ref{sec:illumination}. For the rest of Theorem~\ref{thm:main-four}, Section~\ref{sec:obstruction} shows that $\Delta_4(360^\circ/7)>0$ would give
+four disjoint open sets on the circle that satisfy three tests at $\lambda=4/7$ right angles, and it derives the upper bound
+$\Delta_4(\varphi)\le\varphi-360^\circ/7$ from the nonexistence of such sets. Section~\ref{sec:orbits} shows that such sets would also
+exist for slightly smaller $\lambda$ and that they have one of three combinatorial types. Section~\ref{sec:interior} shows that the infimum
+$\beta$ of the possible parameters $\lambda\in(9/16,4/7]$ is not in the open interval $(9/16,4/7)$, so that only $\beta=9/16$ remains. Section~\ref{sec:sixtyfour} reduces this
+case to a finite search on a grid of $64$ points. All these steps are proved by hand. The search itself was done by a computer
+(Proposition~\ref{prop:64-exhaustion}), and Propositions~\ref{prop:64-strings} to~\ref{prop:profile-counts} specify it completely. So the equation
+$\Delta_4(\varphi)=0$ for $\varphi\le 360^\circ/7$ and the upper bound for $\Delta_4$ above this angle are computer-assisted, and so are the same statements in Theorem~\ref{thm:chromatic}(c) and Theorem~\ref{thm:main-planar}(b) for $q=4$, which follows from them. No other statement of this
+paper uses a computer.
+
+\section{Explicit positive gain: \texorpdfstring{$\Delta_4(\varphi)\ge(\varphi-360^\circ/7)/9$}{Delta4(phi) >= (phi - 360/7)/9}}\label{sec:positive}
+
+Throughout this section we measure angles in units of $90^\circ/7$, so
+the full physical circle has circumference $28$, the half-circle
+identifying antipodes has circumference $14$, and the circle of
+regular-cross orientations has circumference $7$. A right angle is
+$7$, and the minimum boundary light-interval length $\varphi\in(360^\circ/7,90^\circ]$
+becomes
+\[
+  4+\tau, \qquad 0<\tau\le 3.
+\]
+We prove that for every $0<\tau\le 3$ and every $d\in(0,\tau/9)$, any
+finite $4$-colorable graph with $\varphi$-admissible planar convex
+bodies at its vertices admits four-ray illuminating lists whose
+combined circular gap across every edge is at most $7-d$. Letting
+$d\uparrow\tau/9$ and scaling back by $90^\circ/7$ gives
+$\Delta_4(\varphi)\ge(\varphi-360^\circ/7)/9$.
+
+\subsection{One perturbation and two opposite rotations}\label{subsec:perturb}
+
+First assume $0<\tau\le 7/4$, put $r:=3-\tau$, and fix any
+$d\in(0,\tau/9)$. Observe that $3d<\tau/3\le 7/12<5/4\le r$.
+
+For a given planar convex body $F$ with minimum light interval
+$4+\tau$, call an open circular arc of length strictly greater than
+$7-d$ missing a four-ray list $L$ an \emph{empty arc}, and record its
+initial angle (start) modulo $14$. If we assign the four colors
+pairwise disjoint open sets $A_1,A_2,A_3,A_4\subset\R/14\Z$ and choose
+at each vertex of color $c$ an illuminating four-ray list all of whose
+empty-arc starts lie in $A_c\pmod{14}$, then no edge $uv$ of distinct
+colors can have a combined gap exceeding $7-d$: the start of any
+common empty open arc of length $>7-d$ would belong to both
+$A_{c(u)}$ and $A_{c(v)}$, contradicting disjointness.
+
+\begin{lemma}[Single perturbation and three-arc covering criterion]\label{lem:three-arc}
+Fix $0<\tau\le 7/4$, $r=3-\tau$, and $0<d<\tau/9$. Let
+$A\subset\R/14\Z$ be an open set, and let $Q\subset\R/7\Z$ be a
+compact set such that:
+\begin{enumerate}
+  \item[\textup{(i)}] every point $\theta\in Q$ has a lift
+  $y\in\R/14\Z$ whose closed radius-$2d$ neighborhood
+  $[y-2d,y+2d]$ lies in $A$;
+  \item[\textup{(ii)}] $Q$ is not contained in any single closed arc
+  of $\R/7\Z$ of length at most $2r+6d$;
+  \item[\textup{(iii)}] $Q$ cannot be covered by at most three pairwise
+  disjoint closed arcs of $\R/7\Z$ each of length at most $r-d$.
+\end{enumerate}
+Then every $(4+\tau)$-admissible planar convex body $F$ admits a
+four-ray illuminating list whose empty-arc starts of length $>7-d$ all
+lie in $A\pmod{14}$.
+\end{lemma}
+
+\begin{proof}
+Record all closed arcs of unit outward normals to $F$ having angular
+length at least $7-3d$. Since distinct boundary points have normal
+arcs with pairwise disjoint interiors and $5(7-3d)>28$ (as
+$d<\tau/9\le 7/36$), there are at most four recorded arcs. Each
+recorded arc has the form $[a,a+7+w]$ with $-3d\le w\le r$, and
+requires an illuminating ray in the open light interval
+$(a+14+w,a+21)$ modulo $28$.
+
+Given a lift $y\in\R/14\Z$ with $[y-2d,y+2d]\subset A$, test both
+opposite representatives $y$ and $y+14$ on the physical circle
+$\R/28\Z$. For a representative $y_0\in\{y,y+14\}$, define the four
+rays
+\[
+  y_0+7i+\delta_i,\qquad i=0,1,2,3,\qquad
+  (\delta_0,\delta_1,\delta_2,\delta_3)=(-2d,\,d,\,0,\,-d),
+\]
+extending $\delta_i$ periodically with period $4$. Their four
+successive gaps are
+\[
+  7+3d,\quad 7-d,\quad 7-d,\quad 7-d.
+\]
+Hence every unrecorded normal arc (whose light interval has length
+$>14-(7-3d)=7+3d$) is automatically served by both lists, and the only
+possible starts of empty open arcs of length $>7-d$ lie in
+\[
+  [y_0-2d,\;(y_0+7+d)-(7-d))=[y_0-2d,\;y_0+2d)\subset[y-2d,y+2d]\subset A
+  \pmod{14}.
+\]
+Thus it suffices to find some lift $y$ with $[y-2d,y+2d]\subset A$
+such that either $y$ or $y+14$ serves every recorded normal arc.
+
+A recorded arc $[a,a+7+w]$ fails to be served by representative $y_0$
+if and only if its open light interval $(a+14+w,a+21)$ is contained in
+one of the four closed gaps $[y_0+7i+\delta_i,y_0+7(i+1)+\delta_{i+1}]$,
+that is, on an appropriate real lift,
+\begin{equation}\label{eq:gap-fail}
+  a+14-7i-\delta_{i+1} \le y_0 \le a+14-7i+w-\delta_i.
+\end{equation}
+Since $\delta_i\ge -2d$ and $\delta_{i+1}\le d$, \eqref{eq:gap-fail}
+implies that the projection $\theta\equiv y_0\pmod 7$ lies in the
+expanded forbidden arc
+\[
+  F_a := [a-d,\;a+w+2d] \pmod 7.
+\]
+Notice that $F_a$ has length $w+3d\le r+3d<7$, so its translates by
+$7$ are disjoint. If the \emph{same} recorded arc $[a,a+7+w]$ fails
+for both $y$ and $y+14$, then the gap indices $i,i'$ in
+\eqref{eq:gap-fail} for $y$ and $y+14$ satisfy $i'\equiv i+2\pmod 4$
+(since shifting $y_0$ by $14$ shifts $7i$ by $14$). Taking the
+intersection of \eqref{eq:gap-fail} for $(i,i+1)$ and $(i+2,i+3)$:
+for $i$ even, $\max(-\delta_{i+1},-\delta_{i+3})=\max(-d,d)=d$ and
+$\min(-\delta_i,-\delta_{i+2})=\min(2d,0)=0$; for $i$ odd,
+$\max(-\delta_{i+1},-\delta_{i+3})=\max(0,2d)=2d$ and
+$\min(-\delta_i,-\delta_{i+2})=\min(-d,d)=-d$ (empty unless $w\ge 3d$,
+and in all cases contained in $[d,w]$). Therefore, whenever the same
+arc fails at both $y$ and $y+14$, we have
+\begin{equation}\label{eq:double-fail}
+  \theta\in C_a := [a+d,\;a+w] \pmod 7,
+\end{equation}
+which is empty if $w<d$, and otherwise has length $w-d\le r-d$.
+
+Assume for contradiction that for every lift $y$ with
+$[y-2d,y+2d]\subset A$ (including small perturbations of the chosen
+lifts of $Q$), both $y$ and $y+14$ fail on some recorded arcs. In
+particular, the arcs $F_a$ cover $Q$.
+
+\emph{Case 1: Four recorded arcs.} Write their lengths as $7+w_m$ and
+intervening normal gaps as $g_m\ge 0$ ($m=1,2,3,4$). Since
+$\sum_{m=1}^4(7+w_m+g_m)=28$, the four projected start increments
+$w_m+g_m$ sum to $0$ and each satisfies $w_m+g_m\ge -3d$. Hence the
+sum of the positive increments is at most $9d$, so on a real lift the
+four starts $a_m$ span an interval of length at most $9d$, and each
+$a_m+w_m\le a_{m+1}$. Consequently the four arcs $F_{a_m}$ all lie in
+a single closed arc of length at most $9d+d+2d=12d\le 2r+6d$ (using
+$3d<r$), contradicting~(ii).
+
+\emph{Case 2: At most two recorded arcs.} If two arcs $F_1,F_2$
+intersect, their union is a single closed arc of length at most
+$2(r+3d)=2r+6d$, contradicting~(ii). Hence the $F_a$ are pairwise
+disjoint, so at every point of $Q$ the same arc must fail for both $y$
+and $y+14$, placing $Q$ inside the union of at most two disjoint
+closed arcs $C_a$ of length $\le r-d$, contradicting~(iii).
+
+\emph{Case 3: Three recorded arcs.} Order any pair as consecutive arcs
+in cyclic order around the normal circle, and translate so that the
+second start is $a_2=0$. Let $g,g_2,g_3\ge 0$ be the intervening
+normal gaps after the first, second, and third arcs, so
+\[
+  g+w_1+w_2+g_2+w_3+g_3 = 7,
+\]
+and take lifts $a_1=-7-g-w_1$ and $a_2=0$. Their expanded forbidden
+arcs have displayed lifts
+\[
+  F_1 = [-g-w_1-d,\;-g+2d], \qquad F_2 = [-d,\;w_2+2d].
+\]
+We claim that $F_1$ and $F_2$ can intersect modulo $7$ only via these
+displayed lifts (and not via $F_1+7$ or other translates). Indeed, if
+$F_1+7$ meets $F_2$, then the left end of $F_1+7$ is at most the right
+end of $F_2$, i.e., $7-g-w_1-d\le w_2+2d$, which rearranges to
+$g_2+w_3+g_3\le 3d$. On this lift, the third expanded arc $F_3$ starts
+at $w_2+g_2-d\ge w_2-d$ and ends at $w_2+g_2+w_3+2d$, while $F_1+7$
+starts at $7-g-w_1-d=w_2+g_2+w_3+g_3-d\ge w_2-4d$ (since
+$w_3\ge -3d$) and ends at $7-g+2d=w_1+w_2+g_2+w_3+g_3+2d\le w_2+r+5d$.
+Hence $F_1+7$, $F_2$, and $F_3$ all lie in
+$[\min(-d,w_2-4d),\,w_2+r+5d]$, an arc of length at most
+$\max(w_2+r+6d,\,r+9d)\le\max(2r+6d,\,r+9d)=2r+6d$ (as $r>3d$),
+contradicting~(ii). Moreover, no further translate can meet $F_2$: $F_1-7$ ends at
+$-g+2d-7\le 2d-7<-d$ (the left end of $F_2$), while $F_1+14$ starts at
+$14-g-w_1-d=7+w_2+g_2+w_3+g_3-d\ge 7+w_2-4d>w_2+2d$ (the right end of
+$F_2$, since $6d<7$). Thus only $F_1$ and $F_1+7$ can ever meet $F_2$,
+and $F_1\cap F_2\pmod 7$ is purely the overlap of the displayed lifts
+$[-g-w_1-d,-g+2d]$ and $[-d,w_2+2d]$.
+
+Now suppose the first arc fails at $y_0$ and the second fails at
+$y_0+14$ (interchanging $y$ and $y+14$ if needed). Using
+\eqref{eq:gap-fail} with $a_1=-7-g-w_1$ (gap index $i$) and $a_2=0$
+(gap index $j$), we obtain
+\begin{align*}
+  -g-w_1-\delta_{i+1} &\le y_0-7+7i \le -g-\delta_i,\\
+  -\delta_{j+1} &\le y_0+7j \le w_2-\delta_j.
+\end{align*}
+Here $y_0-7+7i\in F_1$ and $y_0+7j\in F_2$ have the same residue
+modulo $7$. Because the overlap occurs only on the displayed lifts,
+these two real numbers must be equal: $y_0-7+7i=y_0+7j$, so $j=i-1$.
+Then $\delta_{j+1}=\delta_i$, and combining the lower bound for the
+second arc with the upper bound for the first yields
+\[
+  -\delta_i \le y_0-7+7i \le -g-\delta_i.
+\]
+This forces $g=0$ and $y_0-7+7i=-\delta_i$, leaving only finitely many
+orientations $\theta\equiv y_0\pmod 7$ for which distinct arcs can
+fail at $y$ and $y+14$.
+
+For every $\theta\in Q$, its chosen lift $y$ satisfies
+$[y-2d,y+2d]\subset A$ with $A$ open, so all lifts $y'$ sufficiently
+close to $y$ also satisfy $[y'-2d,y'+2d]\subset A$. Choosing $y'\to y$
+avoiding the finitely many distinct-arc double-failure orientations
+forces $y'$ and $y'+14$ to fail on the \emph{same} recorded arc, so
+$y'\bmod 7\in\bigcup C_a$ by \eqref{eq:double-fail}. Passing to the
+limit gives $Q\subseteq\bigcup C_a$. Finally, the three closed arcs
+$C_a$ are pairwise disjoint: for any consecutive pair on the displayed
+lifts, $C_1$ ends at $-g\le 0$ whereas $C_2$ starts at $d>0$, and all
+other lift overlaps were already ruled out for $F_1,F_2$. Since each
+$C_a$ has length at most $r-d$, this contradicts~(iii) and completes
+the proof.
+\end{proof}
+
+\subsection{Proof of the lower bound in Theorem~\ref{thm:main-four}}\label{subsec:positive-proof}
+
+We partition $(0,3]$ into three regimes and verify that every color
+achieves gap bound $7-d$ for all $d$ arbitrarily close to $\tau/9$
+from below.
+
+\paragraph{Regime 1: Small excess ($0<\tau\le 9/10$).}
+Fix $0<d<h<\tau/9$ so close to $\tau/9$ that $10h<\tau+d$; note that
+$h<1/10$. Define four pairwise disjoint open sets $A,B,C,D\subset\R/14\Z$
+as the unions of the physical main open intervals in
+Table~\ref{tab:small-excess} together with the open auxiliary
+intervals $(c_0-2h,c_0+2h)\pmod{14}$ centered at the nine points in
+Table~\ref{tab:small-excess}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Color & Physical main open intervals ($\bmod 14$) & Auxiliary centers (radius $2h$) \\
+\midrule
+$A$ & $(5+4h,\,8-2h)$ & $9,\;3,\;4-2h$ \\
+$B$ & $(2h,\,3-2h)$ & $4+2h,\;5+2h,\;13-2h$ \\
+$C$ & $(9+2h,\,12-4h)$ & $0,\;8,\;13+2h$ \\
+$D$ & $(8+2h,\,9-2h),\;(3+2h,\,4-4h),\;(4+4h,\,5),$ & none \\
+    & $(12-4h,\,13-4h),\;(13+4h,\,14-2h)$ & \\
+\bottomrule
+\end{tabular}
+\caption{Disjoint open start sets modulo $14$ for $0<\tau\le 9/10$.}
+\label{tab:small-excess}
+\end{table}
+
+Walking around $[0,14)$ in increasing order lists the $17$ open
+intervals as
+\begin{align*}
+  &(-2h,2h)_C,\;(2h,3-2h)_B,\;(3-2h,3+2h)_A,\;(3+2h,4-4h)_D,\;
+   (4-4h,4)_A,\\
+  &(4,4+4h)_B,\;(4+4h,5)_D,\;(5,5+4h)_B,\;(5+4h,8-2h)_A,\;
+   (8-2h,8+2h)_C,\\
+  &(8+2h,9-2h)_D,\;(9-2h,9+2h)_A,\;(9+2h,12-4h)_C,\;(12-4h,13-4h)_D,\\
+  &(13-4h,13)_B,\;(13,13+4h)_C,\;(13+4h,14-2h)_D.
+\end{align*}
+Since $h<1/10$, every interval has strictly positive length and the
+four open sets $A,B,C,D$ are pairwise disjoint.
+
+Define the compact test sets $Q_A,Q_B,Q_C,Q_D\subset\R/7\Z$ as follows:
+\begin{align*}
+  Q_A &= [5+6h,\,8-4h]\cup\{2,\,3,\,4-2h\} \pmod 7,\\
+  Q_B &= [4h,\,3-4h]\cup\{4+2h,\,5+2h,\,6-2h\} \pmod 7,\\
+  Q_C &= [2+4h,\,5-6h]\cup\{0,\,1,\,6+2h\} \pmod 7,\\
+  Q_D &= [1+4h,\,2-4h]\cup[3+4h,\,4-6h]\cup[4+6h,\,6-6h]\cup[6+6h,\,7-4h] \pmod 7.
+\end{align*}
+We check hypotheses (i)--(iii) of Lemma~\ref{lem:three-arc}:
+\begin{itemize}
+  \item \emph{Clearance (i):} Every main interval of $Q_A,Q_B,Q_C$ is
+  obtained by trimming $2h$ from each end of its physical main
+  interval, and every auxiliary point is the center of an open
+  auxiliary interval of radius $2h$. For $Q_D$, the first, second, and
+  fourth intervals are the $2h$-trims of $(8+2h,9-2h)$, $(3+2h,4-4h)$,
+  and $(13+4h,14-2h)$ respectively, while the third interval
+  $[4+6h,6-6h]$ is the union of $[4+6h,5-2h]$ (from $(4+4h,5)$) and
+  $[5-2h,6-6h]$ (from $(12-4h,13-4h)\pmod 7$), switching lifts at
+  $5-2h$, which has open radius-$2h$ clearance on both lifts since
+  $8h<1$. Because $d<h$, every point of each $Q$ has closed
+  radius-$2d$ clearance on a lift in its color's open set.
+  \item \emph{No connected cover (ii):} Every integer $0,1,\dots,6$
+  lies within circular distance at most $6h$ of each of
+  $Q_A,Q_B,Q_C,Q_D$. Hence the largest complementary gap of each $Q$
+  in $\R/7\Z$ has length at most $1+12h$. Because $d<h<\tau/9$, we
+  have $12h+6d<18h<2\tau$, so
+  \[
+    1+12h < 1+2\tau-6d = 7-(2r+6d),
+  \]
+  and no closed arc of length $\le 2r+6d$ can contain $Q$.
+  \item \emph{No three-arc cover (iii):} Since $10h<\tau+d$, we have
+  $3-10h>3-\tau-d=r-d$. For $A,B,C$, the main closed interval of $Q$
+  is connected and has length at least $3-10h>r-d$, so no union of
+  pairwise disjoint closed arcs of length $\le r-d$ can cover it. For
+  $Q_D$, the four closed intervals are pairwise disjoint and each
+  consecutive pair has forward span exactly $3-10h>r-d$:
+  \begin{align*}
+    (4-6h)-(1+4h) &= 3-10h, & (6-6h)-(3+4h) &= 3-10h,\\
+    (7-4h)-(4+6h) &= 3-10h, & (9-4h)-(6+6h) &= 3-10h.
+  \end{align*}
+  Hence no single arc of length $\le r-d$ can cover two consecutive
+  intervals of $Q_D$, so at least four disjoint arcs of length
+  $\le r-d$ are required.
+\end{itemize}
+Lemma~\ref{lem:three-arc} therefore gives edge-gap bound $7-d$.
+
+\paragraph{Regime 2: Two regular grids ($9/10<\tau\le 7/4$).}
+Set $n=7$ when $9/10<\tau\le 9/8$ and $n=4$ when $9/8<\tau\le 7/4$,
+and let $P:=7/n$. Partition the sheet $[0,7)$ into $n$ cells of length
+$P$, assigning to color $A$ the open first half and to color $B$ the
+open second half of each cell; do the same on $[7,14)$ for colors $C$
+and $D$. For each color let $Q\subset\R/7\Z$ be the $n$-point regular
+grid of midpoints of its open halves projected modulo $7$. Each point of $Q$ has open clearance $P/4$, which strictly exceeds
+$2d$: for $n=7$, $P/4=1/4\ge 2(\tau/9)>2d$ since $\tau\le 9/8$; for
+$n=4$, $P/4=7/16>7/18\ge 2(\tau/9)>2d$ since $\tau\le 7/4$. The maximum gap of
+$Q$ is $P$, and $7-(2r+6d)=1+2\tau-6d>1+\frac{4}{3}\tau$: for $n=7$,
+$1+\frac{4}{3}\tau>1=P$; for $n=4$,
+$1+\frac{4}{3}\tau>1+\frac{4}{3}\cdot\frac{9}{8}=\frac{5}{2}>\frac{7}{4}=P$.
+Finally, taking $d$ sufficiently close to $\tau/9$ from below makes
+$r-d=3-\tau-d$ arbitrarily close to $3-\frac{10}{9}\tau$: for
+$\tau>9/10$ ($n=7$) this is strictly below $2=2P$, so each arc of
+length $\le r-d$ covers at most $2$ points of $Q$ and three arcs cover
+at most $6<7$; for $\tau>9/8$ ($n=4$) this is strictly below
+$7/4=P$, so each arc covers at most $1$ point of $Q$ and three arcs
+cover at most $3<4$. Lemma~\ref{lem:three-arc} applies in both
+subranges.
+
+\paragraph{Regime 3: Large excess ($7/4\le\tau\le 3$).}
+Set $L:=\min(\tau-2/3,\,7/4)$. We first verify that for every
+$(4+\tau)$-admissible body $F$, the set of orientations in $\R/7\Z$
+whose regular cross strictly serves $F$ contains an open interval of
+length at least $L$. Indeed, a normal arc of length $<7$ is served by
+every regular cross, while a normal arc $[a,a+7+w]$ ($0\le w\le 3-\tau$)
+forbids only the closed arc $[a,a+w]\pmod 7$. Let $m\le 4$ be the
+number of normal arcs of length $\ge 7$.
+\begin{itemize}
+  \item If $m=0$, the whole circle of length $7>L$ works.
+  \item If $1\le m\le 3$, the forbidden union has at most $m$
+  components and total length at most $m(3-\tau)$, so its open
+  complement has total length at least $7-m(3-\tau)$ and at most $m$
+  components; some component has length at least
+  $\frac{7}{m}-(3-\tau)\ge\frac{7}{3}-3+\tau=\tau-\frac{2}{3}\ge L$.
+  \item If $m=4$, all four arcs have length exactly $7$ ($w=0$), so
+  the complement of four points on $\R/7\Z$ has a component of length
+  at least $7/4\ge L$.
+\end{itemize}
+Now let $n:=\lfloor 7/L\rfloor+1$, so $7/n<L$, and assign color
+$c\in\{0,1,2,3\}$ the regular grid
+$\{c\frac{7}{4n}+j\frac{7}{n}:j=0,\dots,n-1\}\subset\R/7\Z$. Every
+open interval of length $\ge L$ strictly contains a point of each
+color's grid, so each vertex chooses a strictly serving regular cross
+from its color's grid. On any edge of distinct colors, the two cross
+orientations differ by at least $\frac{7}{4n}\pmod 7$, so the combined
+eight-ray list has maximum circular gap at most $7-\frac{7}{4n}$.
+Since $n\le\frac{7}{L}+1=\frac{7+L}{L}$, we have
+\[
+  \frac{7}{4n}\ge\frac{7L}{4(7+L)}.
+\]
+The quotient of $\tau$ and this lower bound is
+\[
+  f(\tau):=\frac{4\tau(7+L)}{7L}=\frac{4\tau}{L}+\frac{4\tau}{7}.
+\]
+On $[7/4,29/12]$ we have $L=\tau-2/3$, so
+$f(\tau)=4+\frac{8/3}{\tau-2/3}+\frac{4\tau}{7}$ is strictly convex;
+on $[29/12,3]$ we have $L=7/4$, so $f(\tau)=\frac{20}{7}\tau$ is
+linear. At the three breakpoints,
+\[
+  f\!\left(\frac{7}{4}\right)=\frac{97}{13}<9,\qquad
+  f\!\left(\frac{29}{12}\right)=\frac{145}{21}<9,\qquad
+  f(3)=\frac{60}{7}<9.
+\]
+Thus $\frac{7}{4n}>\tau/9$ throughout $[7/4,3]$. Combining all three
+regimes establishes $\Delta_4(\varphi)\ge(\varphi-360^\circ/7)/9$ for
+all $\varphi\in(360^\circ/7,90^\circ]$. \qed
+
+\section{Compatible groups of vertices and parallelotope rigidity}\label{sec:illumination}
+
+In this section we prove Theorem~\ref{thm:illumination}, keeping the
+full $1/9$ angular slope in the parallelotope equality case.
+
+\subsection{Shared regular \texorpdfstring{$k$}{k}-gons and tilting}\label{subsec:kgon-tilt}
+
+\begin{lemma}[Shared regular $k$-gons for compatible groups]\label{lem:kgon}
+Let $\varphi\in(360^\circ/7,90^\circ]$ and let $F_1,\dots,F_s$
+($s\ge 1$) be $\varphi$-admissible planar convex bodies in a common
+plane $E$. Let $k\in\{5,6,7\}$ satisfy
+\begin{equation}\label{eq:kgon-cond}
+  3s\max\!\left(0,\,\frac{360^\circ}{k}-\varphi\right) < \frac{360^\circ}{k}.
+\end{equation}
+Then there exists a regular $k$-gon of unit rays in $E$ that
+simultaneously illuminates all $s$ bodies $F_1,\dots,F_s$. Its largest
+circular gap is $360^\circ/k\le 72^\circ<90^\circ-(\varphi-360^\circ/7)/9$.
+\end{lemma}
+
+\begin{proof}
+Fix any body $F_j$. Every boundary point whose light interval has
+length $>360^\circ/k$ is illuminated by every regular $k$-gon. Any
+remaining boundary point has light interval of length
+$\ell\in[\varphi,360^\circ/k]$, hence a normal arc of length
+$180^\circ-\ell\ge 180^\circ-360^\circ/k$. For $k\in\{5,6,7\}$ we have
+$180^\circ-360^\circ/k\ge 108^\circ>90^\circ$, so $F_j$ has at most
+three such boundary points (as four disjoint normal arcs of length
+$>90^\circ$ cannot fit in $360^\circ$). Each such light interval
+forbids at most a closed arc of length
+$\max(0,360^\circ/k-\ell)\le\max(0,360^\circ/k-\varphi)$ in the
+rotation circle of period $360^\circ/k$ (a singleton if
+$\ell=360^\circ/k$). By \eqref{eq:kgon-cond}, the sum of forbidden arc
+lengths across all $s$ bodies is strictly less than $360^\circ/k$, so
+an unforbidden rotation exists and illuminates all $F_1,\dots,F_s$.
+Finally, for $\varphi\le 90^\circ$ we have
+$90^\circ-(\varphi-360^\circ/7)/9\ge 90^\circ-30^\circ/7>85^\circ>72^\circ\ge 360^\circ/k$.
+\end{proof}
+
+Note that for $k=7$, $\max(0,360^\circ/7-\varphi)=0$, so
+\eqref{eq:kgon-cond} holds for \emph{every} $s\ge 1$; for $k=6$ and
+$s=2$, $6(60^\circ-\varphi)<6(60^\circ-360^\circ/7)=360^\circ/7<60^\circ$;
+and for $k=5$ and $s=2$, $6(72^\circ-\varphi)<72^\circ$ holds whenever
+$\varphi>60^\circ$.
+
+\begin{lemma}[Tilt and fiber-interpolation lift]\label{lem:tilt}
+Under the hypotheses of Theorem~\ref{thm:illumination}, suppose that
+there is a finite family $\mathcal{C}$ of subsets of $\vertset(B)$
+covering $\vertset(B)$, each $S\in\mathcal{C}$ admitting a common
+inward direction $w_S$ into $B$, together with a finite collection
+$\mathcal{L}_S$ of unit rays in $E$ for each $S\in\mathcal{C}$ and a
+fixed set $\mathcal{F}$ of ambient illuminating directions in $\R^{n+2}$,
+such that for some $\delta>0$ with $\alpha<90^\circ+\delta$:
+\begin{enumerate}
+  \item[\textup{(i)}] for every $p\in\vertset(B)$, the compact subset
+  of $K_p$ obtained by removing the open set illuminated by
+  $\mathcal{F}$ is illuminated in the plane of $K_p$ by the rays in
+  $\mathcal{L}_S$ for some $S\in\mathcal{C}$ containing $p$ (note that
+  relative interior points of $K_p$ are illuminated in the plane of
+  $K_p$ by every nonzero planar ray);
+  \item[\textup{(ii)}] for every edge $pq$ of $G_B$, choosing any
+  $S_p,S_q\in\mathcal{C}$ with $p\in S_p$ and $q\in S_q$, the union
+  $\mathcal{L}_{S_p}\cup\mathcal{L}_{S_q}$ has every circular gap at
+  most $90^\circ-\delta$.
+\end{enumerate}
+Then $I(K)\le |\mathcal{F}|+\sum_{S\in\mathcal{C}}|\mathcal{L}_S|$.
+\end{lemma}
+
+\begin{proof}
+For each $S\in\mathcal{C}$, pick an ambient lift $r_S\in\R^{n+2}$
+whose projection onto $B$ is $w_S$ (so $h(w_S)<0$ for every nonzero
+outward normal $h$ of $B$ at any $p\in S$). For any $\varepsilon>0$,
+replace each ray $u\in\mathcal{L}_S$ by the tilted ambient direction
+$u+\varepsilon r_S$. We claim that for all sufficiently small
+$\varepsilon>0$, the family
+$\mathcal{F}\cup\{u+\varepsilon r_S:S\in\mathcal{C},\,u\in\mathcal{L}_S\}$
+illuminates every extreme point of $K$, and hence all of $\bd K$ by
+convexity.
+
+Suppose to the contrary that for a sequence $\varepsilon_m\downarrow 0$,
+there is an extreme point $x_m\in\bd K$ not illuminated by any
+direction in the family. Passing to a subsequence, $x_m\to x\in\bd K$,
+projecting to $b_m\to b\in B$. Note that $x$ cannot be illuminated by
+$\mathcal{F}$ (by openness of the illuminated set).
+
+\emph{Case 1: $b$ is a vertex $p\in\vertset(B)$.} Then $x\in K_p$ is
+not illuminated by $\mathcal{F}$, so by~(i) some $S\in\mathcal{C}$
+with $p\in S$ has a ray $u\in\mathcal{L}_S$ illuminating $x$ in the
+plane of $K_p$. Thus $u$ pairs strictly negatively with every nonzero
+outward normal to $K_p$ at $x$. We claim that there is $c>0$ such that
+for all large $m$ and every unit outward normal $N_m$ to $K$ at $x_m$,
+\[
+  N_m(u)\le -c\|N_m|_E\|.
+\]
+Otherwise, passing to a subsequence we would have unit outward normals
+$N_m$ at $x_m$ with $N_m|_E\neq 0$ and normalized restrictions
+$v_m:=N_m|_E/\|N_m|_E\|\to v\in S^1$ satisfying $v(u)\ge 0$. Let us
+verify that $v$ is an outward normal to $K_p$ at $x$, contradicting
+that $u$ illuminates $x$ in $K_p$: for any $z\in K_p$, since $B$ is a
+polytope, if $b_m\neq p$ the ray from $p$ through $b_m$ stays in $B$
+for a uniform distance $\rho>0$ (by the finitely many facet
+inequalities of $B$ slack at $p$), so $b_m=(1-\theta_m)p+\theta_m c_m$
+with $c_m\in B$ and $\theta_m\to 0$. Picking any lift $y_m\in K$ over
+$c_m$, the convex combination $z_m:=(1-\theta_m)z+\theta_m y_m\in K$
+lies in the fiber over $b_m$ and converges to $z$. (If $b_m=p$, take
+$z_m=z$.) Since $z_m-x_m\in E$, the supporting inequality
+$N_m(z_m-x_m)\le 0$ divides by $\|N_m|_E\|$ to give
+$v_m(z_m-x_m)\le 0$, and passing to the limit gives $v(z-x)\le 0$ for
+all $z\in K_p$, as claimed.
+
+Now for each $m$, since $u+\varepsilon_m r_S$ fails to illuminate
+$x_m$, there exists a unit outward normal $N_m$ to $K$ at $x_m$ with
+$N_m(u+\varepsilon_m r_S)\ge 0$. Pass to a convergent subsequence
+$N_m\to N$ (a unit outward normal to $K$ at $x$). From
+$0\le N_m(u)+\varepsilon_m N_m(r_S)\le -c\|N_m|_E\|+\varepsilon_m\|r_S\|$,
+we get $\|N_m|_E\|\to 0$, so $N|_E=0$. Thus $N$ descends to a nonzero
+outward normal $h$ of $B$ at $b=p$. On the other hand, since
+$N_m(u)\le 0$ for all large $m$, $N_m(u+\varepsilon_m r_S)\ge 0$ forces
+$N_m(r_S)\ge 0$, whence $h(w_S)=N(r_S)\ge 0$, contradicting that $w_S$
+is strictly inward into $B$ at $p\in S$.
+
+\emph{Case 2: $b$ is a nonvertex of $B$.} The minimal face $G_0$ of
+$B$ containing $b$ has dimension $\ge 1$, hence contains an edge $pq$
+of $G_B$. Choose $S_p,S_q\in\mathcal{C}$ with $p\in S_p$, $q\in S_q$.
+For all large $m$, $x_m$ projects to a nonvertex of $B$, so its
+normalized nonzero outward-normal restrictions to $E$ lie in a closed
+arc $J_m$ of length at most $\alpha<90^\circ+\delta$ (taking $J_m$ to
+be an arbitrary singleton arc if the restriction set is empty). By~(ii), the
+antipode of the midpoint of $J_m$ lies within $(90^\circ-\delta)/2$ of
+some ray $u_m\in\mathcal{L}_{S_p}\cup\mathcal{L}_{S_q}$. Since
+$\frac{\alpha}{2}+\frac{90^\circ-\delta}{2}<90^\circ$, there is a
+constant $c>0$ independent of $m$ such that $v(u_m)\le -c$ for all
+$v\in J_m$. Passing to a
+subsequence with a fixed $u\in\mathcal{L}_{S}$ ($S\in\{S_p,S_q\}$,
+say $p\in S$), we have $N_m(u)\le -c\|N_m|_E\|$ for every outward
+normal $N_m$ at $x_m$. Repeating the exact limit step of Case~1 on
+unit witnessing normals $N_m$ with $N_m(u+\varepsilon_m r_S)\ge 0$
+produces a unit horizontal outward normal $N$ at $x$ descending to a
+nonzero outward normal $h$ of $B$ at $b$ with $h(w_S)\ge 0$. Since
+$b\in\relint G_0$ and $p\in G_0$, $h$ is also an outward normal of $B$
+at $p\in S$, contradicting that $w_S$ is strictly inward into $B$ at
+$p$.
+\end{proof}
+
+\subsection{Wide bands}\label{subsec:rigidity}
+
+\begin{lemma}[Wide special bands preserving the $1/9$ slope]\label{lem:wide-bands}
+Work in units of $90^\circ/7$ as in Section~\ref{sec:positive}, with
+$0<\tau\le 3$ and $0<d<h<\tau/9$. Given any angle $\theta\in\R/14\Z$,
+each of the two disjoint open bands
+\[
+  A_+ := (\theta+0.35,\,\theta+6.65)\pmod{14}, \qquad
+  A_- := (\theta-6.65,\,\theta-0.35)\pmod{14}
+\]
+has the property that every $(4+\tau)$-admissible planar convex body
+admits a four-ray illuminating list whose empty-arc starts of length
+$>7-d$ all lie in that band modulo $14$.
+\end{lemma}
+
+\begin{proof}
+By rotation symmetry it suffices to treat $A_+$. Let $Q\subset\R/7\Z$
+be the closed interval obtained by trimming $2h$ from each end of
+$A_+$; it has length $6.3-4h$, and every point of $Q$ has closed
+radius-$2d$ clearance on its lift in $A_+$. Write $r:=3-\tau$.
+
+If $0<\tau\le 7/4$, we apply Lemma~\ref{lem:three-arc}. Since
+$h<\tau/9\le 7/36$ and $d<\tau/9$,
+\[
+  (6.3-4h)-(2r+6d)
+  > 6.3 - 6 + 2\tau - \frac{10}{9}\tau
+  = 0.3 + \frac{8}{9}\tau > 0,
+\]
+so $Q$ cannot lie in a closed arc of length $\le 2r+6d$, and since
+$Q$ is connected of length $6.3-4h>3>r-d$, it cannot be covered by
+three pairwise disjoint closed arcs of length $\le r-d$. Thus
+Lemma~\ref{lem:three-arc} gives the desired four-ray list.
+
+If $7/4\le\tau\le 3$, use the same single perturbation
+$(\delta_0,\delta_1,\delta_2,\delta_3)=(-2d,d,0,-d)$ at $y$ and $y+14$
+from Lemma~\ref{lem:three-arc}. Note that $r=3-\tau\le 5/4$, while
+$d<\tau/9\le 1/3$. For four recorded arcs (of length $\ge 7-3d$), as
+in Case~1 of Lemma~\ref{lem:three-arc} the expanded forbidden arcs
+$F_a=[a-d,a+w+2d]$ all lie in a single closed arc of length at most
+$12d$; since $h,d<\tau/9\le 1/3$,
+\[
+  (6.3-4h)-12d > 6.3 - \frac{16}{9}\tau \ge 6.3 - \frac{16}{3} = \frac{29}{30} > 0,
+\]
+so $Q$ is not covered by the four $F_a$. For at most three recorded
+arcs, the total length of all expanded forbidden arcs $F_a$ is at most
+$3(r+3d)=9-3\tau+9d$, whereas
+\[
+  (6.3-4h)-(9-3\tau+9d)
+  > 6.3 - 9 + 3\tau - \frac{13}{9}\tau
+  = \frac{14}{9}\tau - 2.7
+  \ge \frac{14}{9}\cdot\frac{7}{4} - \frac{27}{10}
+  = \frac{49}{18} - \frac{27}{10} = \frac{1}{45} > 0.
+\]
+Hence in all cases there exists a point $\theta_0\in Q$ outside every
+expanded forbidden arc $F_a$, so its lift $y\in A_+$ already strictly
+serves every recorded arc (and all unrecorded arcs) with all empty-arc
+starts of length $>7-d$ in $A_+$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:illumination}}\label{subsec:illumination-proof}
+
+Convert $\varphi\in(360^\circ/7,90^\circ]$ to $4+\tau$ in units of
+$90^\circ/7$. Since $\alpha<90^\circ+(\varphi-360^\circ/7)/9$, choose
+$0<d<h<\tau/9$ so close to $\tau/9$ that $\alpha<90^\circ+(90^\circ/7)d$.
+
+For~(a), let $\mathcal{C}$ consist of the compatible groups
+$S_1,\dots,S_m$ together with the $v_0$ singleton residual vertices. For
+each $S_j$, Lemma~\ref{lem:kgon} gives a regular $k(S_j)$-gon
+$\mathcal{L}_{S_j}$ serving all fibers over $S_j$ with maximum
+circular gap $\le 72^\circ<90^\circ-(90^\circ/7)d$. On the $v_0$
+residual vertices, fix a proper $4$-coloring of their induced subgraph
+and assign each vertex the four-ray illuminating list from
+Section~\ref{sec:positive} for its color, so every residual edge has
+combined gap at most $90^\circ-(90^\circ/7)d$. Every edge incident to
+any $S_j$ already has combined gap $\le 72^\circ<90^\circ-(90^\circ/7)d$.
+Applying Lemma~\ref{lem:tilt} with $\mathcal{F}=\emptyset$ yields
+$I(K)\le 4v_0+\sum_{j=1}^m k(S_j)$.
+
+For~(b), suppose $G_B$ is $4$-colorable and $v\le 2^n$. If $v<2^n$,
+part~(a) with $m=0$ already gives $I(K)\le 4v\le 4(2^n-1)<2^{n+2}$.
+Assume now $v=2^n$. If $B$ has a compatible pair $S_1=\{p,q\}$,
+part~(a) with $m=1$ and $k(S_1)=6$ gives
+$I(K)\le 4(v-2)+6=4v-2=2^{n+2}-2<2^{n+2}$. Otherwise $B$ has no
+compatible pair, so by Lemma~\ref{lem:prelim-illum}(b), $B$ is an
+affine $n$-cube; in particular $G_B$ is bipartite.
+
+If some vertex fiber $K_{p_0}$ is not a parallelogram with four
+pairwise incompatible corners in $K$, Lemma~\ref{lem:prelim-illum}(c)
+gives an antipodal pair $\theta,\theta+14$ (in units of $90^\circ/7$),
+one fixed ambient direction $w_0$, and two unit rays in $E$ within
+angular error $\eta<0.35-d$ (positive since $d<1/3<0.35$) of $\theta$
+and $\theta+14$ illuminating the remainder of $K_{p_0}$. Put
+$\mathcal{F}=\{w_0\}$, assign those two rays as $\mathcal{L}_{\{p_0\}}$,
+and $2$-color $G_B$: give every other vertex in the same color class
+as $p_0$ a four-ray list from Lemma~\ref{lem:wide-bands} for
+$A_+=(\theta+0.35,\theta+6.65)\pmod{14}$, and give every vertex in the
+opposite color class a four-ray list for
+$A_-=(\theta-6.65,\theta-0.35)\pmod{14}$. Since $A_+\cap A_-=\emptyset$,
+every edge not incident to $p_0$ has combined gap at most $7-d$. At any neighbor $q$ of $p_0$, any empty open arc $(s,s+\ell)$ of
+length $\ell>7-d$ in $\mathcal{L}_{\{q\}}$ starts at some
+$s\in A_-\pmod{14}$, so on the appropriate lift modulo $28$, one of
+the two ideal angles $\theta_*\in\{\theta,\theta+14\}$ lies strictly
+in $(s+0.35,\,s+6.65)$. Since the corresponding special ray
+$\tilde\theta_*$ at $p_0$ lies within error $\eta<0.35-d$ of
+$\theta_*$, it satisfies
+\[
+  s+d < s+0.35-\eta < \tilde\theta_* < s+6.65+\eta < s+7-d < s+\ell.
+\]
+Hence $\tilde\theta_*$ lies strictly inside $(s,s+\ell)$, so every edge
+incident to $p_0$ also has combined gap at most $7-d$. Applying
+Lemma~\ref{lem:tilt} gives $I(K)\le 1+2+4(v-1)=4v-1=2^{n+2}-1<2^{n+2}$.
+
+Finally, if every vertex fiber is a parallelogram with four pairwise
+incompatible corners in $K$, Lemma~\ref{lem:product}(a) shows
+that $K$ is affinely equivalent to $B\times[0,1]^2$, an
+$(n+2)$-dimensional parallelotope. Conversely, the $2^{n+2}$ vertices
+of any $(n+2)$-dimensional parallelotope are pairwise incompatible
+(each pair separated by a facet slab), so $I(K)=2^{n+2}$. This
+completes the proof of Theorem~\ref{thm:illumination}. \qed
+
+\section{Admissible quadruples, three polygon families, and the upper slope}\label{sec:obstruction}
+
+From this section onward, we switch to \emph{right-angle units}, in
+which $90^\circ=1$, the physical circle is $\R/4\Z$, and the
+cross-orientation circle is $\R/\Z$. A minimum light-interval length
+$\varphi$ becomes $\lambda:=\varphi/90^\circ\in(0,1]$, with
+$360^\circ/7$ corresponding to $\lambda=4/7$ and $50\frac{5}{8}^\circ$
+to $\lambda=9/16$. For $\lambda\in(9/16,4/7]$, set
+\[
+  r := 1-\lambda, \qquad s := 2-\lambda = 1+r, \qquad c := 2\lambda-1 = 1-2r.
+\]
+Note that $3/7\le r<7/16$, $10/7\le s<23/16$, $1/8<c\le 1/7$, and
+$1=2r+c$ with $r\ge 3c>0$.
+
+\subsection{Abstract admissible quadruples}\label{subsec:admissible}
+
+Let $U_1,U_2,U_3,U_4\subset\R/4\Z$ be four pairwise disjoint open sets.
+For each color $U=U_j$, put $V:=U\cup(U+1)$, $C:=(\R/4\Z)\setminus V$,
+and let $P\subset\R/\Z$ be the projection of $U$ modulo $1$ (which
+equals the projection of $V$ modulo $1$). A \emph{blank} of this color
+is a point (or closed interval) in $D:=(\R/\Z)\setminus P$.
+For $t\in\R/\Z$ we call the four points $t+j$ $(j\in\Z/4\Z)$ of $\R/4\Z$ the \emph{slots} over $t$, and $j$ the \emph{sheet} of the
+slot. A slot is \emph{occupied} by the color $U_i$, and has the \emph{label} $i$, if it lies in $U_i$. It is \emph{vacant} if it lies in none
+of the four sets. An occupied slot supplies points of $V$ on its own sheet and on the next one.
+
+We say that $(U_1,U_2,U_3,U_4)$ is \emph{admissible at $\lambda$}
+(for $\lambda\in(9/16,4/7]$) if each color $U_j$ satisfies the
+following three tests:
+\begin{enumerate}
+  \item[\textbf{(T1)}] \emph{Triangle test:} No three points in $C$
+  have all three cyclic spacings on $\R/4\Z$ at most $s$.
+  \item[\textbf{(T2)}] \emph{Long-blank test:} For every closed blank
+  $[x,x+c]\subset D$ of length $c$, all four physical lifts of
+  $x+\lambda$ belong to $U$.
+  \item[\textbf{(T3)}] \emph{Short-blank test:} For every closed
+  blank $[x,y]\subset D$ of length $y-x\le c$ and every common
+  physical lift of $[x,y]$ to $\R/4\Z$, either $x+\lambda\in V$ or
+  $y-\lambda\in V$.
+\end{enumerate}
+
+\begin{proposition}[Positive gain implies an admissible quadruple]\label{prop:gain-to-quad}
+If $\Delta_4(360^\circ/7)>0$, then there exists an admissible
+quadruple at $\lambda=4/7$. More precisely, suppose that at
+$\lambda=4/7$ there exists $\delta>0$ such that every finite complete
+$4$-partite graph carrying $(4/7)$-admissible tangent polygons admits
+four-ray lists serving their designated light intervals below with
+largest combined edge gap at most $1-\delta$. Then an admissible
+quadruple exists at $\lambda=4/7$.
+\end{proposition}
+
+\begin{proof}
+Call $t\in\R/4\Z$ \emph{missed} by a four-ray list $L$ if the open
+unit arc $(t,t+1)$ contains no ray of $L$. If two lists in distinct
+parts of a complete $4$-partite graph have combined gap at most
+$1-\delta$, then their missed starts have circular distance at least
+$\delta$ (otherwise overlapping empty unit arcs would share an empty
+open arc of length $>1-\delta$).
+
+Fix a finite grid $G_\delta\subset\R/4\Z$ of mesh strictly below
+$\delta/8$. For any assignment of polygons to the four parts and
+valid lists achieving gap $\le 1-\delta$, define for each part
+$j\in\{1,2,3,4\}$ the open set $U_j$ to be the union of open
+radius-$\delta/4$ neighborhoods of all grid points within distance
+$\delta/8$ of any missed start occurring in part $j$. Then every
+missed start in part $j$ lies in $U_j$, and $U_1,U_2,U_3,U_4$ are
+pairwise disjoint (any point of $U_j$ is within $3\delta/8<\delta/2$
+of a missed start in part $j$). Only finitely many pairwise disjoint quadruples $(U_1,U_2,U_3,U_4)$
+can be formed from subsets of $G_\delta$. If every such quadruple admitted a defeating
+polygon in some part $j$ (meaning no four-ray list serving its
+designated light intervals can keep all missed starts inside $U_j$),
+then placing all these finitely many defeating polygons into their
+respective parts (duplicating a polygon if a part is empty) would
+contradict the hypothesis. Hence some quadruple $(U_1,U_2,U_3,U_4)$
+permits every polygon test below in every part with all missed starts
+in $U_j$.
+
+We show that such a $U=U_j$ satisfies~(T1)--(T3) at $\lambda=4/7$.
+Observe first that if a four-ray list has all missed starts in $U$,
+then no ray of the list can project into a blank $x\in D$: if a ray
+lay at $x+k$ ($k\in\{0,1,2,3\}$), then all four open unit arcs
+$(x+m,x+m+1)$ ($m=0,1,2,3$) would have to contain a ray (since none of
+$x+m$ belongs to $U$), requiring at least five rays in all, impossible.
+
+We construct convex polygons by taking tangents to the unit circle at
+the distinct endpoints of two or three designated closed normal arcs
+$[a,b]$ of length strictly above $1$ and at most $s$, with every
+intervening normal gap at most $1$ (so every vertex has light
+interval of length $\ge 2-s=\lambda$, and every designated normal arc
+$[a,b]$ requires a ray in the designated open light interval
+$(b+1,a+3)$).
+
+\emph{Test~(T1).} Suppose $a_1,a_2,a_3\in C$ have cyclic spacings all
+strictly in $(1,2)$ (in particular, this holds when all cyclic
+spacings are at most $s$, since each is then at least
+$4-2s=2\lambda>1$). Then the three arcs $[a_1,a_2]$, $[a_2,a_3]$,
+$[a_3,a_1]$ have designated light intervals $(a_{i+1}+1,a_i+3)$ that
+are pairwise disjoint (since the sum of any two spacings exceeds $2$).
+We show that no four-ray list serving these three designated light
+intervals can keep all its missed starts in $U$; when all three
+spacings are $\le s$, the resulting triangle is $\lambda$-admissible
+and the polygon test property produces such a list, yielding a
+contradiction. Consider the six open unit arcs starting at $a_i$ and
+$a_i-1$ ($i=1,2,3$). None of these six starts belongs to $U$ (because
+$a_i\notin V=U\cup(U+1)$). Any ray in $(a_{i+1}+1,a_i+3)$ lies outside
+the four unit arcs starting at $a_i-1,a_i,a_{i+1}-1,a_{i+1}$ and hits
+at most one of the remaining two (since $(a_{i+2}-1,a_{i+2})$ and
+$(a_{i+2},a_{i+2}+1)$ are disjoint). Thus the three compulsory rays
+serving the three corners hit at most three of the six unit arcs. A
+fourth ray hits at most two of the six unit arcs, because every second
+start among $\{a_i-1,a_i\}$ advances by strictly more than $1$: the
+cyclic steps between consecutive starts are $1$ and
+$(a_{i+1}-a_i)-1>0$, so the sum of any two consecutive steps is
+$a_{i+1}-a_i>1$. Hence at least one of the six unit arcs is missed,
+contradicting that none starts in $U$.
+
+\emph{Test~(T2).} Suppose $[x,x+c]\subset D$. Rotate so the blank is
+$[2r,1]\pmod 1$, so we must show every lift of $2r+\lambda=1+r$ lies
+in $U$. Consider the polygon with two designated normal arcs
+$[0,1+r]$ and $[2+r,3+2r]$ (gaps $1$ and $1-2r=c<1$; all vertices are
+$\lambda$-admissible). Because $0\equiv 1\in D$, no ray lies at
+$0,1,2,3$, and each unit quadrant $(m,m+1)$ ($m=0,1,2,3$) contains
+exactly one ray, whose offset in $(0,1)$ cannot lie in $[2r,1]$ (the
+blank), hence lies strictly in $(0,2r)$. The first designated light
+interval $(2+r,3)$ forces the ray in quadrant $2$ to have offset
+$>r$. The second designated light interval $(2r,1+r)$ modulo $4$
+forces the ray in quadrant $1$ (since $2r<1<1+r$ and offsets are
+strictly below $2r$, the ray in quadrant $0$ cannot hit $(2r,1+r)$)
+to have offset $<r$. Therefore the open unit arc
+$(1+r,2+r)$ contains no ray, forcing $1+r\in U$. Rotating the polygon
+by $1,2,3$ forces all four lifts of $1+r$ into $U$.
+
+\emph{Test~(T3).} Suppose $[x,y]\subset D$ has length $y-x\le c$, and
+both $x+\lambda\in C$ and $y-\lambda\in C$ on a common lift. If
+$y-x=c$, Test~(T2) gives $x+\lambda\in U\subset V$, contradiction.
+Otherwise put $z:=y-\lambda$ and $t:=c-(y-x)\in(0,c]$. Consider the
+three points $z=y-\lambda$, $z+1+t=x+\lambda$, and $z+2+t+r=x+2$ on
+$\R/4\Z$. All three lie in $C$ (the third because $x\in D$). Their
+cyclic spacings are $1+t\in(1,1+c]\subset(1,s]$, $1+r=s$, and
+$s+(y-x)\in[s,s+c)\subset[s,2)$---all strictly in $(1,2)$. Shorten the
+third normal arc $[x+2,z]$ at its initial end by $y-x$, replacing it
+by $[y+2,z]$ of length $s=1+r$ (with intervening normal gap
+$y-x<c<1$ between $x+2$ and $y+2$). The polygon formed by the tangents
+at the endpoints of $[z,x+\lambda]$, $[x+\lambda,x+2]$, and $[y+2,z]$
+is $\lambda$-admissible. The designated light interval of the
+shortened third arc extends that of $[x+2,z]$ only by the half-open
+interval $[x+5,y+5)$ modulo $4$, which projects into the blank $[x,y]$
+(including the endpoint $x+5$, also blocked since $x\in D$) and
+therefore contains no ray. Thus any four-ray list that serves the
+shortened polygon and has all missed starts in $U$ also serves the three unshortened normal arcs of
+$z,x+\lambda,x+2$, contradicting the six-arc argument of Test~(T1).
+\end{proof}
+
+\subsection{Upward persistence and upper slope}\label{subsec:upper-slope}
+
+\begin{proposition}[Upward persistence and upper slope]\label{prop:upper-slope}
+\mbox{}
+\begin{enumerate}
+  \item[\textup{(a)}] If $(U_1,U_2,U_3,U_4)$ is admissible at
+  $\lambda\in(9/16,4/7]$, then it is also admissible at every
+  $\lambda'\in[\lambda,4/7]$.
+  \item[\textup{(b)}] If no admissible quadruple exists at
+  $\lambda=4/7$, then $\Delta_4(\varphi)=0$ for all
+  $0<\varphi\le 360^\circ/7$, and
+  $\Delta_4(\varphi)\le\varphi-360^\circ/7$ for all
+  $360^\circ/7<\varphi\le 90^\circ$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(a)} Fix $\lambda<\lambda'\le 4/7$ and put
+$\delta:=\lambda'-\lambda>0$. Since $s'=2-\lambda'<s$, Test~(T1)
+persists immediately. Since $c'=2\lambda'-1>c$, any closed blank
+$[x,x+c']$ of length $c'$ contains $[x+\delta,x+\delta+c]$, and
+$(x+\delta)+\lambda=x+\lambda'$, so Test~(T2) persists immediately.
+
+For Test~(T3), we first show that at $\lambda$, on any closed blank
+$[a,b]\subset D$ of length $\le c$ and any fixed lift, a single sign
+works throughout $[a,b]$: either $u+\lambda\in V$ for all
+$u\in[a,b]$, or $u-\lambda\in V$ for all $u\in[a,b]$. Indeed, if
+$x+\lambda\notin V$ and $y-\lambda\notin V$ for some $x,y\in[a,b]$,
+then $x\le y$ violates~(T3) on $[x,y]$, while $y<x$ puts the three
+points $y-\lambda$, $x+\lambda$, $y+2$ in $C$ with cyclic spacings
+$(x-y)+2\lambda$, $2-\lambda-(x-y)$, and $2-\lambda$; since
+$0<x-y\le c$, all three spacings are at most
+$\max(2\lambda+c,2-\lambda)=s$ (as $2\lambda+c=4\lambda-1\le 9/7<10/7\le s$),
+violating~(T1).
+
+Now suppose~(T3) fails at $\lambda'$ on a closed blank $[x,y]\subset D$
+with $y-x\le c'$, i.e., $x+\lambda'\notin V$ and $y-\lambda'\notin V$.
+\begin{itemize}
+  \item If $y-x\ge\delta$, then both $x+\delta$ and $y-\delta$ lie in
+  the closed blank $[x,y]$. When $y-x\ge 2\delta$, the subinterval
+  $[x+\delta,y-\delta]\subset[x,y]$ has length
+  $y-x-2\delta\le c'-2\delta=c$; when $\delta\le y-x<2\delta$, the
+  subinterval $[y-\delta,x+\delta]\subset[x,y]$ has length
+  $2\delta-(y-x)\le\delta\le 4/7-9/16=1/112<1/8<c$. In either case,
+  the single-sign property at $\lambda$ applied to that subinterval
+  contradicts $(x+\delta)+\lambda=x+\lambda'\notin V$ and
+  $(y-\delta)-\lambda=y-\lambda'\notin V$.
+  \item If $0\le y-x<\delta$, then $y-\lambda'<x+\lambda'<x+2<y-\lambda'+4$
+  all lie in $C$ with cyclic spacings
+  \[
+    2\lambda'-(y-x),\qquad 2-\lambda',\qquad 2-\lambda'+(y-x).
+  \]
+  All three spacings are at most $s=2-\lambda$: we have
+  $2\lambda'-(y-x)\le 2\lambda'\le 8/7<10/7\le s$,
+  $2-\lambda'<s$, and $2-\lambda'+(y-x)<2-\lambda'+\delta=s$. This
+  contradicts~(T1) at $\lambda$.
+\end{itemize}
+This proves~(a).
+
+\emph{(b)} Assume no admissible quadruple exists at $\lambda=4/7$. By
+Proposition~\ref{prop:gain-to-quad}, for every $\delta>0$ there is a
+finite complete $4$-partite graph carrying $(4/7)$-admissible polygons
+from the three families of Proposition~\ref{prop:gain-to-quad} such
+that no four-ray lists serving their designated light intervals can
+keep every combined edge gap $\le 1-\delta$. Thus $\Delta_4(360^\circ/7)=0$,
+and by monotonicity $\Delta_4(\varphi)=0$ for all
+$0<\varphi\le 360^\circ/7$.
+
+Now let $\lambda'\in(4/7,1]$ (i.e., $\varphi=90^\circ\lambda'\in(360^\circ/7,90^\circ]$),
+and put $\varepsilon:=\lambda'-4/7>0$. In any of the finite
+$(4/7)$-admissible defeating instances above, shorten every designated
+normal arc of length $>2-\lambda'$ symmetrically at both ends to
+length $2-\lambda'$, retaining the old endpoints as tangent directions
+as well. Every designated normal arc now has length in $[1,2-\lambda']$ and
+every other normal gap has length $\le 1$, so the resulting polygons
+are $\lambda'$-admissible. Because consecutive designated normal arcs $[a_1,b_1],[a_2,b_2]$
+each have length at least $1$, we have
+$b_2-a_1=(b_2-a_2)+(a_2-b_1)+(b_1-a_1)\ge 2$, so their enlarged
+designated light intervals $(b_1+1,a_1+3)$ and $(b_2+1,a_2+3)$ still
+have pairwise disjoint interiors. Hence for any four-ray illuminating
+list of a modified
+polygon, each ray serving an enlarged designated light interval can be
+moved into the corresponding original designated light interval by a
+displacement of at most $\varepsilon/2$ plus arbitrarily little,
+without interfering with the other designated rays. Moving every ray
+of every list by at most $\varepsilon/2+\eta$ changes any combined
+edge gap by at most $\varepsilon+2\eta$. Thus the modified instance
+cannot achieve combined gap below $1-\delta-\varepsilon$. Letting
+$\delta\downarrow 0$ and scaling by $90^\circ$ gives
+$\Delta_4(\varphi)\le\varphi-360^\circ/7$.
+\end{proof}
+
+\section{Orbit certificates, strict short blanks, and the three surviving patterns}\label{sec:orbits}
+
+Assume throughout Sections~\ref{sec:orbits}--\ref{sec:sixtyfour} that
+an admissible quadruple $(U_1,U_2,U_3,U_4)$ exists at some
+$\lambda\in(9/16,4/7]$.
+
+\subsection{Orbit certificates and exact demand counts}\label{subsec:certificates}
+
+\begin{lemma}[Orbit certificates and generic demand count]\label{lem:orbit-cert}
+Let $(U_1,U_2,U_3,U_4)$ be an admissible quadruple at
+$\lambda\in(9/16,4/7]$.
+\begin{enumerate}
+  \item[\textup{(a)}] Each color $U$ has measure $|U|>2r$. If a color
+  has full projection ($P=\R/\Z$), then $|U|>1$.
+  \item[\textup{(b)}] For each color $U$, either $V$ contains a closed
+  arc of length $>s$ (a \emph{long color}), or else for any
+  sufficiently small positive closed thickening $C'\supset C$
+  retaining~\textup{(T1)}, the greedy last-point map
+  $F(x):=\max(C'\cap(-\infty,x+s])$ on the periodic lift of $C'$ has a
+  periodic orbit $x_0<x_1<\dots<x_{k-1}<x_k=x_0+4$ with $k=3p+1$
+  points and $p\in\{1,2,3,4\}$ turns ($F(x_i)=x_{i+p}$). The union of
+  the positive-length closed intervals
+  \[
+    W := \bigcup_{i:\,x_{i+p}<x_i+s}[x_{i+p},\,x_i+s]\subset V
+  \]
+  has pairwise disjoint interiors and alone certifies~\textup{(T1)}:
+  $(\R/4\Z)\setminus W$ contains no triple with all cyclic spacings
+  $\le s$.
+  \item[\textup{(c)}] For an orbit color with $p$ turns and $k=3p+1$
+  points, let the \emph{marks} be the $k$ projections of $x_i$ modulo
+  $1$ (counted with multiplicity). At every orientation $t\in\R/\Z$
+  outside the finite set of mark endpoints and their $+r$ shifts, the
+  number of physical lifts $t+j$ ($j\in\{0,1,2,3\}$) belonging to $W$
+  is exactly
+  \begin{equation}\label{eq:demand-count}
+    v(t) = \#\{\text{marks in }(t-r,t)\pmod 1\} - (p-1).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} If $P=\R/\Z$ and $|U|\le 1$, then at every orientation $t$
+there would be at least one lift in $U$; if at some $t$ two lifts lay
+in $U$, openness would give an interval of multiplicity $\ge 2$,
+forcing $|U|>1$. Thus every orientation would have a unique lift in
+$U$, partitioning the connected circle $\R/4\Z$ into four nonempty
+disjoint open translates $U,U+1,U+2,U+3$, impossible. Hence $P=\R/\Z$
+implies $|U|>1>2r$.
+
+If $P\neq\R/\Z$, then $C$ contains all four lifts of a blank, so the
+complementary gaps of $C$ have length $\le 1$. By compactness (since
+any forbidden triple in~(T1) has all spacings $\ge 4-2s=2\lambda>0$),
+we can thicken $C$ slightly to a finite union $C'$ of closed intervals
+still satisfying~(T1), with complement $V':=(\R/4\Z)\setminus C'$
+satisfying $|V'|<|V|\le 2|U|$. On the periodic lift of $C'$, the map
+$F(x):=\max(C'\cap(-\infty,x+s])$ satisfies $x<F(x)\le x+s$ (as gaps
+are $\le 1<s$) and $F^3(x)<x+4$ (otherwise $x,F(x),F^2(x)$ violate
+(T1)). Iteration is eventually periodic modulo $4$: if no gap endpoint
+recurs, eventually $F$ adds the constant $s$; a rational step is
+periodic and an irrational step is dense, contradicting that $V'$ is
+nonempty open. Let $k$ be the least period and $p\ge 1$ the number of
+turns; then $3p<k$ from $F^3(x)<x+4$, and monotonicity gives
+$F(x_i)=x_{i+p}$. The open intervals $(x_{i+p},x_i+s)$ lie in $V'$ and
+are pairwise disjoint modulo $4$, giving
+\[
+  2|U| > |V'| \ge sk - 4p \ge s(3p+1)-4p = (1+r)+(3r-1)p \ge 4r
+\]
+(since $3r-1\ge 2/7>0$ and $p\ge 1$), so $|U|>2r$.
+
+\emph{(b)} If $V$ contains no closed arc of length $>s$, then $C$ is
+nonempty with gaps $\le s$ (in fact every complementary gap of $C'$
+has length $<s$), so the periodic orbit $x_i$ above exists. Since each
+of the other three colors satisfies $|U_j|>2r\ge 6/7$, our color has
+$|U|<4-18/7=10/7$, so $|V|\le 2|U|<20/7$. Meanwhile
+$(10/7)k-4p\le sk-4p\le|V|<20/7$, i.e., $10k-28p<20$; since $k\ge 3p+1$,
+this gives $2p+10<20$, so $p\le 4$ and $k=3p+1$. (If $k\ge 3p+2$ then
+$10k-28p\ge 2p+20>20$, impossible.) Every positive-length closed
+interval $[x_{i+p},x_i+s]$ lies in $V$ because $C'\supset C$ is a
+positive thickening. To see that $W$ alone certifies~(T1), assign to
+any lifted point $z\notin W$ the unique index $i$ with
+$x_{i-1}<z\le x_i$; any other $z'\notin W$ in $(z,z+s]$ must satisfy
+$z'\le x_{i+p}$ (otherwise $z'\in(x_{i+p},x_i+s]\subset W$). Thus
+three steps of length $\le s$ advance the index by at most $3p<k$,
+preventing a full turn of $4$.
+
+\emph{(c)} Each formal interval $[x_{i+p},x_i+s]$ starts at
+$x_{i+p}\equiv\text{mark}$ and ends at $x_i+s\equiv x_i+r\pmod 1$,
+with zero-length intervals contributing cancelling start/end events.
+Thus both sides of \eqref{eq:demand-count} have the same $+1$ jumps at
+marks and $-1$ jumps at marks $+r$, so their difference is constant.
+Integrating over $\R/\Z$: the left side integrates to
+$|W|=sk-4p=rk+1-p$, while the right side integrates to $rk-(p-1)$,
+proving equality.
+\end{proof}
+
+\subsection{Strict short blanks}\label{subsec:short-blanks}
+
+\begin{lemma}[All blanks are strictly shorter than $c$]\label{lem:short-blanks}
+In any admissible quadruple at $\lambda\in(9/16,4/7]$, every closed
+blank interval of every color has length strictly less than $c$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that color $A$ has a maximal closed blank of
+length $c+d$ with $d\ge 0$. Translate it to $[r,\lambda+d]\pmod 1$.
+By~(T2), all four physical lifts of $[0,d]$ belong to $U_A$. Thus
+$d<c$: if $d\ge c$, then every other color would have blank $[0,c]$
+and~(T2) would force two distinct colors onto all four lifts of
+$\lambda$. At each boundary $r$ and $\lambda+d$, at least one of the
+four physical $U$-slots must be vacant (otherwise all four labels
+would persist on a neighborhood by openness and extend the blank of
+$A$).
+
+Since $A$ has a full orientation at $0$ and a blank at $r$, every
+color has a blank somewhere, so no color is long. Take the orbit
+certificates $W$ of Lemma~\ref{lem:orbit-cert}(b) for all four colors,
+with turn counts $p_j$ and $\sigma:=\sum_{j=1}^4(p_j-1)$; there are
+$16+3\sigma$ projected marks in all. For generic $t\in\R/\Z$, put
+$J(t):=(t-r,t)\pmod 1$. By \eqref{eq:demand-count}, the total number
+of demanded $V$-lifts across all four colors at $t$ equals
+$N(J(t))-\sigma$, where $N(\cdot)$ counts all marks. Each occupied $U$-slot supplies at most two $V$-lifts (its own sheet
+and the next), so $N(J(t))-\sigma\le 8$, i.e., $N(J(t))\le 8+\sigma$. At a
+vacant orientation ($r$ or $\lambda+d$), at most $3$ slots are
+occupied, so at most $6$ $W$-demands hold there; because $W$ is a
+finite union of closed intervals, the total number of $W$-demands is
+upper semicontinuous, so $N(J(t))-\sigma\le 6$, i.e., $N(J(t))\le 6+\sigma$,
+for all generic $t$ sufficiently close to $r$ or $\lambda+d$.
+Similarly, at $d/2\in[0,d]$ all four slots carry $A$, so at most $4$
+$W$-demands hold there, and upper semicontinuity gives
+$N(J(t))\le 4+\sigma$ for all generic $t$ sufficiently close to $d/2$.
+
+Choose small $\varepsilon>0$ with $r-\varepsilon$,
+$\lambda+d+\varepsilon$, and $z$ close to $d/2$ (with
+$0<z+\varepsilon$ and $z<d+\varepsilon$) all generic. On the lift,
+the three open windows
+\[
+  J(r-\varepsilon)=(-\varepsilon,r-\varepsilon),\qquad
+  J(\lambda+d+\varepsilon)=(c+d+\varepsilon,\lambda+d+\varepsilon),\qquad
+  J(z)+1=(\lambda+z,1+z)
+\]
+cover $\R/\Z$ (since $z<d+\varepsilon$ gives
+$\lambda+z<\lambda+d+\varepsilon$, and $z>-\varepsilon$ gives
+$1+z>1-\varepsilon$). Moreover, since $c+d<2c<r$, for small
+$\varepsilon$ we have $c+d+\varepsilon<r-\varepsilon$, so the first
+two windows overlap on $(c+d+\varepsilon,r-\varepsilon)$. Their mark
+bounds sum to $(6+\sigma)+(6+\sigma)+(4+\sigma)=16+3\sigma$, equal to the total number
+of marks. Hence no mark lies in two windows; letting
+$\varepsilon\downarrow 0$ shows that there is no mark in the open
+interval $(c+d,r)$.
+
+Next choose generic $u,v$ satisfying
+\[
+  c+d < u < r-c, \qquad \lambda+u < v < 2r.
+\]
+Room exists since $r\ge 3c$ and $d<c$ (so $c+d<2c\le r-c$, and
+$\lambda+u<\lambda+r-c=1-c=2r$). The two windows $J(u)=(u-r,u)$ and
+$J(v)=(v-r,v)$ cover every mark: on the lift, $J(v)$ overlaps
+$J(u)+1=(\lambda+u,1+u)$ on $(\lambda+u,v)$, and the only remaining
+gap $[u,v-r]$ lies inside $(c+d,r)$ (as $u>c+d$ and $v-r<r$), which
+contains no marks. Hence
+\[
+  16+3\sigma \le N(J(u))+N(J(v)) \le 2(8+\sigma),
+\]
+forcing $\sigma=0$ (all four colors have $p=1$), $N(J(u))=N(J(v))=8$, and
+no mark in $J(u)\cap J(v)=(\lambda+u,v)$. At both $u$ and $v$, all
+four $U$-slots are occupied and every slot supplies two distinct
+$V$-demands.
+
+For $p=1$, at any blank $t_0$ of a color, its finite closed
+certificate $W$ avoids all four lifts of $t_0$, hence avoids all four
+lifts on a neighborhood of $t_0$; applying \eqref{eq:demand-count} to
+generic $t$ on either side of $t_0$ gives $v(t)=0$, so no mark of that
+color lies in $[t_0-r,t_0]$. Hence
+all $4$ marks of $A$ lie in $(\lambda+d,1)$, and all $12$ marks of the
+other three colors lie in $(d,\lambda)$, hence in
+$(d,c+d]\cup[r,\lambda)$ (avoiding $(c+d,r)$). Since at most $6$ marks
+lie in $J(r-\varepsilon)$ and at most $6$ in $J(\lambda+d+\varepsilon)$,
+exactly $6$ of the $12$ non-$A$ marks lie in $(d,c+d]\subset J(u)$ and
+exactly $6$ lie in $[r,\lambda)\subset J(v)$. Thus $A$ has exactly $2$
+marks in $J(u)$ and $2$ in $J(v)$, occupying a single $U$-slot at each
+of $u$ and $v$.
+
+Represent $V$-demands on sheets $j\in\Z/4\Z$ (physical positions
+$t+j$) by $4$-vectors, let $R$ shift sheet $j$ to $j+1$, and let $Q_k$
+be the indicator of $\{k,k+1\}$ supplied by $U$-slot $k$. Each mark on
+sheet $j$ produces a gain at sheet $j$ and a loss $r$ later on sheet
+$j+1$ (by the physical step $s=1+r$). For any color other than $A$,
+let $X,Y$ be the gain-sheet vectors of its marks in $(d,c+d]$ and
+$[r,\lambda)$ respectively. Because $0$ and $1$ are blank for this
+color, all gains and losses on $(0,1)$ cancel, so $X+Y=R(X+Y)$; since
+the total is $4$, $X+Y=\mathbf{1}$ (all ones). At $u$, the demand
+vector is $X$; at $v$, all losses from $(d,c+d]$ have occurred and
+none from $[r,\lambda)$, so the demand vector is $X+Y-RX=\mathbf{1}-RX$.
+Note that $\mathbf{1}-RQ_k=Q_{k-1}$: thus a color using single slot
+$k$ at $u$ uses single slot $k-1$ at $v$, a color using opposite slots
+(demand $\mathbf{1}$) becomes absent (demand $0$), and an absent color
+becomes an opposite pair.
+
+For color $A$, follow the passage from $\lambda+d$ to $1+\lambda+d$
+(both blank for $A$). Split its $4$ marks in $(\lambda+d,1)$ into
+those in $J(v)$ (strictly below $\lambda+u$) with gain vector $X_A$
+and those in $J(u)+1$ (strictly above $v$) with gain vector $Y_A$,
+using that $(\lambda+u,v)$ contains no marks. Again $X_A+Y_A=\mathbf{1}$.
+At $v$, no $A$-loss has occurred, so $A$'s demand is $X_A$; at $u+1$,
+precisely the $X_A$-losses have occurred, so $A$'s demand is
+$\mathbf{1}-RX_A$. If $A$ uses slot $j$ at $v$ ($X_A=Q_j$), then at
+$u+1$ it uses slot $j-1$; moving back one turn from $u+1$ to $u$ adds
+$1$ to the slot index, so $A$ uses the \emph{same} slot $j$ at $u$.
+
+Finally, consider the three non-$A$ colors at $u$. If all three are
+singles, the one occupying slot $j+1$ at $u$ must move to slot $j$ at
+$v$, colliding with $A$. Otherwise they consist of an opposite pair, a
+single, and an absent color; the opposite pair uses $\{j+1,j+3\}$,
+forcing the single to occupy $j+2$ at $u$ and (by the same reasoning
+at $v$) also $j+2$ at $v$, contradicting that every non-$A$ single
+shifts by $-1$.
+\end{proof}
+
+\begin{corollary}[Infimum reduction]\label{cor:infimum}
+If an admissible quadruple exists at $\lambda=4/7$, let
+\[
+  \beta := \inf\{\lambda\in(9/16,4/7]:\text{an admissible quadruple exists at }\lambda\}.
+\]
+Then $\beta<4/7$, and if $\beta>9/16$ then no admissible quadruple
+exists at $\beta$.
+\end{corollary}
+
+\begin{proof}
+Suppose $(U_1,U_2,U_3,U_4)$ is admissible at $\lambda\in(9/16,4/7]$.
+By Lemma~\ref{lem:short-blanks} and compactness of the blank sets, the
+maximal blank length is strictly less than $c-\varepsilon_0$ for some
+$\varepsilon_0>0$. Thus for all $\lambda'\in(9/16,\lambda)$
+sufficiently close to $\lambda$, Test~(T2) is vacuous. If either~(T1)
+or~(T3) failed along a sequence $\lambda_m\uparrow\lambda$, passing to
+a convergent subsequence of witnessing triples (with spacings bounded
+below by $4-2s_m\to 2\lambda>0$) or blank pairs would yield a
+violation of~(T1) or~(T3) at $\lambda$ by closedness of $C$ and $D$.
+Hence the same quadruple remains admissible at all $\lambda'$ slightly
+below $\lambda$, proving both assertions.
+\end{proof}
+
+\subsection{Grid counts, parity, and the three surviving certificate types}\label{subsec:three-types}
+
+In this subsection it is convenient to rescale angles temporarily by
+$7$ so that the physical circle has length $28$, the orientation
+circle has length $7$, and the greedy step is $L:=7s=14-7\lambda\ge 10$
+(since $\lambda\le 4/7$). Note that any admissible quadruple at
+$\lambda\in(9/16,4/7]$ is also admissible at $\lambda=4/7$ by
+Proposition~\ref{prop:upper-slope}(a), so every unit-grid statement
+below holds uniformly across $(9/16,4/7]$.
+
+\begin{lemma}[Six-sample grid pattern and balanced grids]\label{lem:six-grid}
+Let $U\subset\R/28\Z$ be an open set satisfying~\textup{(T1)} at step
+$L\ge 10$. For any phase $t\in\R$, let $E(t)$ and $O(t)$ be the
+numbers of even and odd indices $j\in\Z/28\Z$ with $t+j\in U$, and set
+$N(t):=E(t)+O(t)$.
+\begin{enumerate}
+  \item[\textup{(a)}] Always $N(t)\ge 6$. When $N(t)=6$, after an
+  integer rotation of the grid there exist $h\in\{0,1,2,3\}$ and a
+  sheet $j\in\Z/4\Z$ such that the occupied lifts $t+k+7m\in U$
+  ($0\le k\le 6$) are: sheet $j$ for $0\le k<h$, any two opposite
+  sheets for $h\le k<3$, sheet $j-1$ for $3\le k<h+3$, and none for
+  $h+3\le k<7$; moreover, on the continuous circle $V$ contains
+  $[0,h+2]$ on sheet $j$, $[0,2]$ on sheet $j+1$, $[h,h+2]$ on sheet
+  $j-1$, and (if $h\le 2$) $[h,2]$ on sheet $j+2$.
+  \item[\textup{(b)}] Whenever $N(t)=6$, $E(t)$ is even.
+  \item[\textup{(c)}] There exists a phase $t$ with $E(t)\ge 4$ and
+  $O(t)\ge 4$ (in particular $N(t)\ge 8$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} Rotate so $t=0$. Suppose $N\le 6$; then some residue
+modulo $7$ has no lift in $U$, so its four lifts lie in $C$. By
+monotonicity of~(T1) from $L\ge 10$ to step $10$, the single-color
+greedy orbit construction in the proof of Lemma~\ref{lem:orbit-cert}(a)
+at exact step $10$ produces a periodic orbit
+$x_0<\dots<x_{k-1}<x_k=x_0+28$ in a slight closed thickening
+$C'\supset C$ with $p\ge 1$ turns and $k\ge 3p+1$ points satisfying
+$x_{i+p}\le x_i+10$. The half-open intervals $(x_{i+p},x_i+10]\subset V$
+are pairwise disjoint modulo $28$, and their total integer count is
+\begin{equation}\label{eq:floor-count}
+  \sum_{i=0}^{k-1}\bigl(\lfloor x_i+10\rfloor-\lfloor x_{i+p}\rfloor\bigr)
+  = 10k-28p \ge 10+2p \ge 12.
+\end{equation}
+Since $N$ grid points in $U$ supply at most $2N\le 12$ grid points in
+$V$, equality holds throughout: $N=6$, $p=1$, $k=4$, and no two
+occupied lifts in $U$ are adjacent on a $4$-cycle of sheets. Put
+$s_i:=\lfloor x_i\rfloor+1$; the integer intervals in $V$ are
+$[s_i,s_{i-1}+9]$ (empty allowed). Let $n(k)$ count the residues of
+$s_0,\dots,s_3\bmod 7$, and let $v(k)$ count grid lifts of $V$ over
+residue $k\bmod 7$. Then $v(k)-v(k-1)=n(k)-n(k-3)$. Because every
+$v(k)$ is even (as each occupied $U$-slot supplies two lifts with no
+overlap) and $3$ generates $\Z/7\Z$, all seven $n(k)$ have the same
+parity; their sum is $4$, so all $n(k)$ are even. Rotate modulo $7$ so
+the four residues are $0,0,h,h$ with $0\le h\le 3$. Since
+$s_{i+1}-s_i\le 10<14-h$, exactly one $s_i$ lies in each block
+$[7m,7m+h]$ around the $28$-circle. If $h>0$, the two sheets with
+residue $0$ are covered by $V$ at $k=0$, hence adjacent, say $j$ and
+$j+1$ (if $h=0$, pick any $j$). Reading off $[s_i,s_{i-1}+9]$ gives
+both the grid pattern and the continuous $V$-intervals.
+
+\emph{(b)} In the pattern of~(a), each of the $3-h$ opposite pairs
+contributes an even number ($0$ or $2$) of even physical indices, and
+each single at $k\in[0,h)$ on sheet $j$ pairs with the single at
+$k+3$ on sheet $j-1$, whose physical index differs by $3-7=-4$ (even).
+Integer rotations shift all $6$ indices by the same amount, preserving
+the parity of $E(t)$.
+
+\emph{(c)} By~(a)--(b), at every phase $t$ we have $E(t)+O(t)\ge 6$
+and $(E(t),O(t))\neq(3,3)$, so either $E(t)\ge 4$ or $O(t)\ge 4$.
+The two open sets $\{t:E(t)\ge 4\}$ and $\{t:O(t)\ge 4\}$ are
+translates of one another by $1$, hence both nonempty, and they cover
+the connected real line, so they intersect.
+\end{proof}
+
+\begin{lemma}[Parity at minimum grid count, seven-step rounding, and at most one full projection]\label{lem:reduction-lemmas}
+Let $(U_1,U_2,U_3,U_4)$ be an admissible quadruple on $\R/28\Z$ with
+step $L\ge 10$, and take certificates as in
+Lemma~\ref{lem:orbit-cert}(b).
+\begin{enumerate}
+  \item[\textup{(a)}] On every unit grid $t+\Z/28\Z$, an orbit color
+  with $p$ turns occupies at least $5+p$ grid points, and a long color
+  occupies at least $7$ grid points.
+  \item[\textup{(b)}] For $p=3$ ($10$-point orbit), if $N(t)=8$ on a
+  unit grid, then $E(t)$ is odd.
+  \item[\textup{(c)}] For $p=2$ ($7$-point orbit), if $N(t)=7$ on a
+  unit grid, then the color has full projection ($P=\R/7\Z$).
+  \item[\textup{(d)}] At most one of the four colors has full
+  projection.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} A long color projects onto all of $\R/7\Z$, so it meets
+every residue modulo $7$, giving $\ge 7$ grid points. For an orbit
+color with $p$ turns and $k=3p+1$ points $x_i$, the half-open
+intervals $(x_i,x_{i-p}+L]\subset V$ are disjoint modulo $28$ and
+contain at least
+$\sum_i(\lfloor x_{i-p}+L-t\rfloor-\lfloor x_i-t\rfloor)\ge 10k-28p=10+2p$
+grid points, requiring at least $5+p$ grid points of $U$.
+
+\emph{(b)} Put $f_i:=\lfloor x_i-t\rfloor$ for $p=3$, $k=10$. Equality
+$N(t)=8$ in~(a) forces $\lfloor x_i+L-t\rfloor=f_i+10$ for every $i$,
+and exact supply $w_j=u_j+u_{j-7}$ for the demand indicator $w$ and
+$U$-indicator $u$. Writing $[a]$ for the cyclic unit vector at $a\in\Z/28\Z$
+and $\mathbf{1}$ for the all-ones vector,
+\[
+  w = \sum_{i=0}^{k-1}\sum_{h=1}^{10}[f_i+h] - p\mathbf{1},
+\]
+because extending each integer range $[f_i+1,f_{i-p}+10]$ up to
+$f_i+10$ adds $p$ copies of the entire grid by telescoping. Let $n_j$
+count how many $f_i+1$ equal $j\pmod{28}$; then
+$w_j-w_{j-1}=n_j-n_{j-10}$. For each residue $a\pmod 7$, set
+$H(a):=\sum_{j\equiv a\pmod 7}(-1)^j n_j$. Because the two terms
+$u_j,u_{j-7}$ have opposite parity, $\sum_{j\equiv a}(-1)^j w_j=0$,
+whence $H(a)=H(a-3)$ for all $a$. Thus $H(a)$ is constant; its sum
+over $a$ has the parity of $k=10$ (even), so this constant is even,
+and its magnitude is at most $k/7<2$, forcing $H(a)=0$ for all $a$.
+Hence exactly $k/2=5$ of the $f_i$ are odd. Taking the first moment
+$\sum_{j=0}^{27}j\,w_j$ modulo $4$ in both formulas for $w$ (writing
+$S:=\sum_j j\,u_j$) yields
+\[
+  2S + 7N \equiv 10\sum_{i=0}^{k-1} f_i + 55k - 378p \pmod 4.
+\]
+For $p=3,k=10,N=8$ and $\sum f_i\equiv 5\equiv 1\pmod 2$, this gives
+$2S\equiv 2+2-2=2\pmod 4$, so $S$ is odd. Since $N=8$ is even,
+$E(t)\equiv N-S\equiv 1\pmod 2$, so $E(t)$ is odd.
+
+\emph{(c)} Rotate to $t=0$ and set $s_i:=\lfloor x_i\rfloor+1$ for
+$p=2,k=7$. Equality $N=7$ forces $\lfloor x_i+L\rfloor=\lfloor x_i\rfloor+10$
+for all $i$, exact supply of $14$ grid points in $V$, and
+$v(r)-v(r-1)=n(r)-n(r-3)$ as in Lemma~\ref{lem:six-grid}(a), with all
+$v(r)$ even and $\sum_{r=0}^6 n(r)=7$. Thus every $n(r)$ is odd, hence
+$n(r)=1$ for all $r\in\Z/7\Z$, and every $v(r)=2$ is an adjacent pair
+of sheets. On each residue $r$, the sum of the two physical grid
+positions in $V$ is odd. Advancing $r$ by $1$ adds $2$ to this sum
+(preserving parity) and replaces one end marker $s_i+10$ by one start
+$s_{i'}$ (including formal cancellations), so the removed and added
+positions have equal parity. Cycling in steps of $3\pmod 7$ proves all
+seven $s_i$ have the same parity. Translating by $1$ if needed makes
+all $s_i$ (and all $s_i+10$) even. Then every covered even grid point
+$2m$ belongs to an integer interval $[s_i,s_{i-2}+9]$ that also
+contains $2m+1$, so $[2m,2m+1]\subset(x_i,x_{i-2}+L]\subset V$. Every
+residue modulo $7$ has a covered even integer (as its two covered
+lifts are adjacent), so these unit intervals project onto all of
+$\R/7\Z$.
+
+\emph{(d)} Suppose two colors $S,R$ both have full projection. Each
+occupies at least $7$ points on every grid. By
+Lemma~\ref{lem:six-grid}(c), $S$ has a grid with $\ge 8$ points, so
+the other two colors $A,B$ occupy at most $28-8-7=13$ points there;
+since each occupies $\ge 6$, at least one of $A,B$ has $N=6$ there.
+Similarly, taking a grid where $B$ has $\ge 8$ points forces $A$ to
+have $N=6$ (since $S,R$ use $\ge 14$ and $B$ uses $\ge 8$, leaving
+$\le 6$ for $A$), and symmetrically $B$ also has a grid with $N=6$.
+
+We next show that on any $6$-point grid of $A$ (or $B$), the parameter
+$h$ in Lemma~\ref{lem:six-grid}(a) must be $3$. Indeed, since $S,R$
+project fully, $A$ and $B$ each have at most $2$ slots at every
+orientation. If $h\le 1$, then $V_A$ covers all four sheets on $[1,2]$,
+forcing $A$ to use two opposite slots throughout $[1,2]$ and leaving
+$B$ blank on $[1,2]$ (length $1=c$ at $\lambda=4/7$), so~(T2) forces
+$B$ to occupy all four slots somewhere, impossible. If $h=2$, then
+$V_A$ covers $\{j,j+1\}$ on $[0,2]$ and $\{j-1,j\}$ on $[2,4]$; at
+each point of $[0,2]$, $A$ either uses slot $j$ or uses the two slots
+$\{j-1,j+1\}$ (two disjoint open conditions), so slot $j$ present at
+$0$ persists on $[0,2]$, and similarly slot $j-1$ persists on $[2,4]$;
+at $t=2$, $A$ occupies $\{j-1,j\}$ which leaves sheet $j+2$ uncovered,
+contradicting that $V_A$ covers all four sheets at $2$. Thus $h=3$,
+and the same connectedness argument forces slot $j$ of $A$ on
+$[0,2]$ and slot $j-1$ on $[3,5]$, while on $[2,3]$ sheet $j$ is
+required throughout, so $A$ occupies both $\{j-1,j\}$ at some point of
+$(2,3)$, where $B$ is blank.
+
+Normalize $A$ to this grid. Applying the same $h=3$ conclusion to
+$B$'s $6$-point grid shows that the blanks of $B$ are confined to an
+open interval $(\rho-1,\rho+1)\pmod 7$ meeting $(2,3)$, with
+$1<\rho<4$, while $B$ is present on $[\rho+1,\rho+6]\pmod 7$ (with
+slot index at $\rho+1$ equal to that at $\rho-1$ after the one-slot
+shift across a period of $7$). Hence on both
+$I:=[0,\rho-1]$ and $J:=[\rho+1,5]$, all four colors are present and
+occupy constant single slots by openness. From $I$ to $J$, $A$'s slot
+changes by $-1\pmod 4$ and $B$'s slot changes by $0\pmod 4$.
+
+Now observe a general triangle-of-single-slots rule: if
+$t_1<t_2<t_3<t_1+7$ have all three cyclic gaps $\le 3$ and a color
+occupies single slots $x,y,z$ at $t_1,t_2,t_3$ (so slot $x-1$ at
+$t_1+7$), then at least one of the three steps $y-x$, $z-y$,
+$(x-1)-z$ equals $-1\pmod 4$. Indeed, for each $k\in\Z/4\Z$, the three
+physical points $t_1+7k$, $t_2+7(k+1)$, $t_3+7(k+2)$ have cyclic gaps
+$\le 10$ and cannot all avoid $V$ by~(T1). The values of $k$ avoiding
+$V$ at the three points are the three adjacent pairs $\{x+2,x+3\}$,
+$\{y+1,y+2\}$, $\{z,z+1\}\pmod 4$; their intersection is empty only if
+two starts are opposite, giving $y=x-1$, $z=y-1$, or $x-1=z-1\pmod 4$.
+In particular, if $x=y$ or $y=z$, then $z-x\in\{0,-1\}\pmod 4$.
+
+Choose the triple $(0,\rho+1,5)$ if $1<\rho\le 2$ (cyclic gaps
+$\rho+1,4-\rho,2\le 3$, last two in $J$), or
+$(0,\rho-1,\max(4,\rho+1))$ if $2\le\rho<4$ (cyclic gaps
+$\rho-1,\max(5-\rho,2),\min(3,6-\rho)\le 3$, first two in $I$). Thus
+for every color, the slot change from $I$ to $J$ lies in
+$\{0,-1\}\pmod 4$. Since $A$ changes by $-1$ and $B$ by $0$, the sum
+of all four slot changes lies in $\{-3,-2,-1\}\pmod 4$, impossible
+because all four slots are occupied by a permutation of $\{0,1,2,3\}$
+on both $I$ and $J$, so the sum of changes is $0\pmod 4$.
+\end{proof}
+
+\begin{corollary}[Only three certificate patterns]\label{cor:three-patterns}
+For every admissible quadruple at $\lambda\in(9/16,4/7]$, the four
+certificates of Lemma~\ref{lem:orbit-cert}(b) have one of only three
+types:
+\begin{enumerate}
+  \item[\textup{(i)}] $(4,4,4,4)$: four ordinary ($p=1$) orbits;
+  \item[\textup{(ii)}] $(4,4,4,\mathrm{long})$: three ordinary orbits
+  and one long color;
+  \item[\textup{(iii)}] $(7,4,4,4)$: three ordinary orbits and one
+  seven-point ($p=2$) orbit.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $\sigma:=\sum(p_j-1)$ over orbit colors and let $l$ be the number of
+long colors. By Lemma~\ref{lem:reduction-lemmas}(a), the combined
+lower bound on any $28$-grid is $24+\sigma+l$. Because the connected circle
+$\R/28\Z$ cannot be partitioned by four nonempty disjoint open sets,
+some grid has a vacancy, so $24+\sigma+l\le 27$, i.e., $\sigma+l\le 3$. Hence at
+least one color is ordinary ($p=1$, minimum $6$). On a balanced grid
+of that ordinary color (Lemma~\ref{lem:six-grid}(c)), it occupies at
+least $8$ points, so $24+\sigma+l+2\le 28$, forcing $\sigma+l\le 2$.
+
+Suppose $\sigma+l=2$. Then at least two colors are ordinary. On a balanced
+grid for one ordinary color, it uses exactly $8$ points (with $4$ even
+and $4$ odd), all $28$ grid points are filled, and every other color
+attains its minimum. For $(10,4,4,4)$, the other three colors have
+even-index counts odd, even, even by Lemma~\ref{lem:six-grid}(b) and
+Lemma~\ref{lem:reduction-lemmas}(b), summing with $4$ to an odd
+number, impossible since there are $14$ even grid points. In every
+other $\sigma+l=2$ pattern ($(7,7,4,4)$, $(7,4,4,\mathrm{long})$, or
+$(4,4,\mathrm{long},\mathrm{long})$), the two non-ordinary colors both
+have full projection (by definition for long colors, and by
+Lemma~\ref{lem:reduction-lemmas}(c) for $p=2$ at its minimum $7$),
+contradicting Lemma~\ref{lem:reduction-lemmas}(d). Therefore
+$\sigma+l\le 1$, which gives precisely the three listed patterns.
+\end{proof}
+
+\subsection{Blank right-end marks and single forward witnesses}\label{subsec:forward-witness}
+
+Return to right-angle units ($\R/4\Z$ and $\R/\Z$). For an orbit color
+with $p$ turns and certificate $W=\bigcup[x_{i+p},x_i+s]$, each right
+endpoint $w=x_i+s$ of a positive-length interval of $W$ has shifted
+position $z:=w+\lambda=x_i+2$, projecting to the same orientation as
+$x_i$.
+
+\begin{lemma}[Blank right-end marks and single forward witness]\label{lem:forward-witness}
+Let $(U_1,U_2,U_3,U_4)$ be admissible at $\lambda\in(9/16,4/7]$.
+\begin{enumerate}
+  \item[\textup{(a)}] There exists $\eta>0$ such that for every color
+  and every common physical lift of a closed blank $[u,v]\subset D$
+  (of length $<c$ by Lemma~\ref{lem:short-blanks}), at least one of
+  $u+\lambda$ and $v-\lambda$ has distance strictly greater than $\eta$
+  from $C$. Choose the closed thickening $C'\supset C$ in
+  Lemma~\ref{lem:orbit-cert}(b) within radius strictly less than $\eta$.
+  \item[\textup{(b)}] For each orbit color with $p$ turns, let $j$ be
+  the number of indices $i$ whose outgoing interval $[x_{i+p},x_i+s]$
+  has positive length while $z=x_i+2$ projects into a blank $D$. Then
+  $j\le 2(p-1)$. In particular, $j=0$ for every ordinary ($p=1$) color,
+  and $j\le 2$ for a seven-point ($p=2$) color.
+  \item[\textup{(c)}] For each such exceptional index $i$, the
+  incoming interval $[x_i,x_{i-p}+s]$ has zero length
+  ($x_i=x_{i-p}+s$). Writing $b$ for the right endpoint of the blank
+  component containing $z$, we have $[x_i+s,\,b-\lambda]\subset V$ at
+  distance $>\eta$ from $C$. Moreover, there exists $q>b$ arbitrarily
+  close to $b$ with $q\in P\pmod 1$, $z<q<z+1$, and
+  $[x_{i+p},\,q-\lambda]\subset V$ disjoint from $x_{i+p+1}$ (still at
+  distance $>\eta$ from $C$ on $[x_i+s,q-\lambda]$).
+  \item[\textup{(d)}] For any disjoint open sets satisfying the
+  prescribed closed $V$-intervals $W$ (extended to $[x_{i+p},q-\lambda]$
+  at the exceptional indices), a $U$-witness over each non-exceptional
+  right-end projection $x_i\bmod 1$, and a $U$-witness over each
+  $q\bmod 1$, Test~\textup{(T3)} holds automatically whenever all
+  blanks have length $<c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} Modulo physical translations by $4$, the set of pairs
+$(u,v)$ with $[u,v]\subset D$ and $0\le v-u\le c$ is compact, and the
+function $\max(\dist(u+\lambda,C),\dist(v-\lambda,C))$ is continuous
+and strictly positive by~(T3). Taking $\eta$ strictly below its
+minimum gives~(a).
+
+\emph{(b)} For each exceptional index $i$, if the incoming interval
+$[x_i,x_{i-p}+s]$ had positive length, then $x_i\in W\subset V$, so
+$x_i\bmod 1\in P$, contradicting that $z=x_i+2$ projects to a blank.
+Thus $x_i=x_{i-p}+s$, so $x_{i-p}$ projects to $y-r$ where
+$y:=x_i\bmod 1$. The $j$ index pairs $\{i-p,i\}$ are pairwise disjoint
+(since $x_{i-p}$ has zero outgoing interval while $x_i$ has positive
+outgoing interval). By \eqref{eq:demand-count}, at any generic $t$
+near a blank $t_0\in D$ we have $v(t)=0$, so at most $p-1$ marks lie
+in $(t-r,t)$. Since each pair $\{y-r,y\}$ contributes $1$ mark to
+$(t-r,t)$ whenever $t\in(y-r,y)\cup(y,y+r)$, at most $p-1$ of the $j$
+centers $y$ lie at circular distance $<r$ from any blank $t_0\in D$
+(using that $W$ is closed and avoids $t_0$). Form a graph on the $j$ exceptional indices joining two whenever their
+centers have circular distance $\ge r$. Because $3r\ge 9/7>1$, this
+graph is triangle-free. Applying the bound above to each center $y$
+itself shows that at most $p-1$ of the $j$ centers (including $y$) lie
+at distance $<r$ from $y$, so every vertex has degree at least
+$j-(p-1)$. If there is an edge, its endpoints have disjoint
+neighborhoods (by triangle-freeness), so $2(j-p+1)\le j$, i.e.,
+$j\le 2(p-1)$; if there is no edge, $j\le p-1\le 2(p-1)$.
+
+\emph{(c)} Since $x_i=x_{i-p}+s$ and $x_{i-p}\in C'$, we have
+$z+\lambda=x_i+2+\lambda=x_{i-p}+4$, which is at distance $<\eta$ from
+$C$. Applying~(a) to $[z,y']\subset D$ for every $y'\in[z,b]$ rules
+out $z+\lambda$ and forces $\dist(y'-\lambda,C)>\eta$, so
+$[x_i+s,b-\lambda]=[z-\lambda,b-\lambda]$ lies in $V$ at distance
+$>\eta$ from $C$. By openness and maximality of the blank component
+$[a,b]$, choosing $q>b$ sufficiently close to $b$ with $q\in P\pmod 1$
+preserves $\dist([x_i+s,q-\lambda],C)>\eta$ and $q<z+1$. Since
+$x_{i+p+1}\in C'$ lies at distance $<\eta$ from $C$ and satisfies
+$x_{i+p+1}>x_i+s$, we automatically have $q-\lambda<x_{i+p+1}$, so
+the extended $V$-intervals remain pairwise disjoint.
+
+\emph{(d)} Suppose~(T3) failed on a new closed blank $[u,v]$ (length
+$<c$) with $u+\lambda\notin V$ and $v-\lambda\notin V$. Also
+$u+2\notin V$ (as $u$ is blank). The three points $u-\lambda$,
+$u+\lambda$, $u+2$ have cyclic spacings $2\lambda$, $s$, $s$ (all
+$\le s$ since $2\lambda\le 8/7<s$), so by the triangle certificate
+$W$, $u-\lambda\in W$. Let $[x_{i+p},x_i+s]$ be the $W$-interval
+containing $u-\lambda$. Its right end $w=x_i+s$ satisfies
+$w<v-\lambda$ (since $v-\lambda\notin V$), whence
+$z=w+\lambda\in[u,v)$ lies inside the blank. Thus $z$ cannot have a
+$U$-witness, so $i$ is an exceptional index with witness $q>z$.
+Because $q\in P\pmod 1$ and $[u,v]$ is blank with $z\in[u,v)$, we must
+have $v<q$, so $v-\lambda\in[w,q-\lambda]\subset V$, contradiction.
+\end{proof}
+
+\section{Exclusion of every interior infimum \texorpdfstring{$\beta\in(9/16,4/7)$}{beta in (9/16, 4/7)}}\label{sec:interior}
+
+By Corollary~\ref{cor:infimum}, if an admissible quadruple exists at
+$\lambda=4/7$, then the infimum $\beta$ satisfies
+$9/16\le\beta<4/7$. In this section we rule out every $\beta\in(9/16,4/7)$.
+
+\subsection{Finite combinatorial descriptions and tight simple cycles}\label{subsec:cycles}
+
+Suppose $\beta\in(9/16,4/7)$, so no admissible quadruple exists at
+$\beta$ while admissible quadruples exist at a sequence
+$\lambda_m\downarrow\beta$. By Corollary~\ref{cor:three-patterns},
+passing to a subsequence fixes one of the three certificate patterns
+$(4,4,4,\mathrm{long})$, $(4,4,4,4)$, or $(7,4,4,4)$, with
+$n_0\in\{14,16,19\}$ base coordinates respectively (two endpoints for a
+long arc, $3p+1$ orbit points for an orbit color).
+
+For each solution along the sequence, choose the data of
+Lemma~\ref{lem:orbit-cert}(b) and Lemma~\ref{lem:forward-witness} with
+the following shrinking conventions:
+\begin{itemize}
+  \item the thickening radii of $C'\supset C$ tend to $0$, and for
+  each exceptional blank right-end mark (at most $2$, only on a
+  seven-point color), $q-b\to 0$;
+  \item for a long arc $[a,b]\subset V$ (chosen inside a component of
+  $V$ of length $>s$, whose complement $C$ is nonempty since
+  $|U|<4-6r<2$), choose $a$ tending in distance to $C$ and
+  $b-a-s\downarrow 0$.
+\end{itemize}
+Keep the closed $V$-intervals $[x_{i+p},x_i+s]$ of positive length
+(replaced by the single extended interval $[x_{i+p},q-\lambda]$ at
+each exceptional index $i$, omitting the redundant comparison
+$x_{i+p}\le x_i+s$ there while retaining $x_{i+p}\le q-\lambda$ and
+$x_i=x_{i-p}+s$ and $z=x_i+2<q<z+1$), together with $U$-witnesses at
+the projections $x_i\bmod 1$ of non-exceptional \emph{positive}
+outgoing right ends and at $q\bmod 1$ for exceptional ones.
+
+Cut the orientation circle $\R/\Z$ at the projections of all closed
+requirement endpoints and point witnesses. Over any open cell between
+consecutive cuts, the closed $U$- and $V$-requirements on the four
+slots are constant. Call a cell \emph{flexible} if at some point of it
+the solution has a vacant slot or one occupied slot can be dropped
+while still meeting all cell requirements; otherwise call it
+\emph{rigid}. On a rigid cell, all four slots are occupied with
+constant labels on a continuous lift. At each endpoint cut of a rigid
+cell, no slot can carry a different color (else that color would
+persist into the cell by openness of $U_j$), and no slot can be
+vacant (since the closed cell requirements hold at the cut and all
+four labels are essential inside the cell). Hence the same four labels
+persist on the closed cell and across any cut separating two adjacent
+rigid cells. At least one cell is flexible (since four nonempty
+disjoint open sets cannot partition $\R/4\Z$). Group adjacent rigid
+cells into maximal \emph{runs}.
+
+\begin{lemma}[Sufficiency of the finite difference system and tight simple cycle]\label{lem:tight-cycle}
+\mbox{}
+\begin{enumerate}
+  \item[\textup{(a)}] Every maximal rigid run starts at a gain
+  (left endpoint of a closed $V$-interval) and ends at a loss (right
+  endpoint of a closed $V$-interval), and any rigid run omitting a
+  color satisfies
+  \begin{equation}\label{eq:run-bound}
+    \text{length of the run} < c.
+  \end{equation}
+  \item[\textup{(b)}] Fix the finite combinatorial description
+  consisting of: the cyclic order and integer lifts of all unshifted
+  orbit locations and requirement endpoints of the form $X+h\lambda$
+  (with $h\in\{-1,0\}$ for orbit points and $q$, $h\in\{0,1\}$ for
+  long-arc endpoints, and exceptional $x_i$ appearing only at $h=0$);
+  exact equalities $x_i=x_{i-p}+2-\lambda$ of zero incoming intervals;
+  the inequalities $z<q<z+1$ (where $z=x_i+2$), $x_{i+p}\le q-\lambda$,
+  and $a+2-\lambda<b$; the cut assignments; and the
+  information which cells are flexible and which runs omit a color. Any real assignment of the
+  variables at a parameter $\lambda'\in(9/16,4/7]$ satisfying these
+  same comparisons and \eqref{eq:run-bound} (with $c'=2\lambda'-1$)
+  reconstructs an admissible quadruple at $\lambda'$.
+  \item[\textup{(c)}] Consequently, if $\beta\in(9/16,4/7)$ is
+  infeasible while $\lambda_m\downarrow\beta$ is feasible, then
+  $\beta=u/v$ is rational (in lowest terms), and on a subsequence with
+  fixed combinatorial description and convergent coordinates there is
+  a tight simple cycle of difference constraints whose total weight is
+  a nonconstant integral affine function of $\lambda$ vanishing at
+  $\beta$. Writing $n$ for the number of run edges \eqref{eq:run-bound}
+  on this cycle, its positive slope is a positive integer multiple of
+  $v$ and satisfies
+  \begin{equation}\label{eq:slope-bound}
+    m_0 v \le n_0 + 2n \qquad (m_0\in\Z_{\ge 1},\; n_0\in\{14,16,19\}).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} If a rigid run did not end at a loss of an interval
+requirement, the essential closed requirements of its last rigid cell
+would persist throughout the following cell. By the same openness and
+essentiality argument as at a cut, the locus in the following cell
+where the four rigid labels hold is nonempty (approaching from the
+cut), open (by openness of $U_j$), and closed (at any limit point no
+different label can appear and no label can drop without violating an
+essential closed requirement), so the following cell would be rigid
+too, contradicting maximality. The left end is symmetric. Inequality
+\eqref{eq:run-bound} holds by Lemma~\ref{lem:short-blanks} since all
+four labels are constant throughout the closed run.
+
+\emph{(b)} Transport the original cut and cell assignments along the
+new cut positions on $\R/\Z$ (with the one-slot shift across the
+wrap). All closed $U$- and $V$-requirements are preserved by the
+recorded orders and lifts. Inside each flexible open cell, pick a
+flexible point (where at least one slot is free to carry any color
+without breaking the cell requirements), compress the portions of the
+cell on either side toward the two cuts into end pieces of tiny
+length, and on the intervening central subinterval use the free slot
+to cycle through all four colors on disjoint open subintervals of
+arbitrarily fine mesh (leaving the free slot vacant at the joins).
+Choosing both the end pieces and the mesh tiny relative to
+$c'=2\lambda'-1$ and to all positive slacks in \eqref{eq:run-bound}
+for the new assignment guarantees that every closed blank has length
+$<c'$, so~(T2) is vacuous. Finally, the preserved interval
+requirements certify~(T1) (even when an omitted unextended inequality
+$x_{i+p}\le x_i+s$ reverses, simply treating that unextended interval
+as empty does not affect the step argument of
+Lemma~\ref{lem:orbit-cert}(b)) and Lemma~\ref{lem:forward-witness}(d)
+certifies~(T3).
+
+\emph{(c)} Fixing the combinatorial type on a subsequence (by
+finiteness) yields a finite system of difference constraints
+\[
+  X_{\mathrm{target}} + b\lambda \le X_{\mathrm{source}} + a\lambda
+  + \text{integer} + \delta c
+\]
+(strict or weak, with $\delta=1$ precisely on the run edges
+\eqref{eq:run-bound} and $\delta=0$ otherwise; note that $c=2\lambda-1$
+has slope $2$). Because the system is feasible for $\lambda_m\downarrow\beta$
+and infeasible at $\beta$ by~(b), by Farkas/cycle feasibility for
+difference-constraint systems there must be a simple directed cycle
+whose total weight $A\lambda+B$ ($A,B\in\Z$) is strictly positive for
+$\lambda>\beta$ and vanishes at $\beta$ (so $A>0$ and $\beta=-B/A$,
+hence $A=m_0 v$ with $m_0\ge 1$). Every edge of the cycle is tight in
+the limit as $\lambda_m\downarrow\beta$ (since individual slacks are
+$\ge 0$ and sum to $0$). At each vertex $X$ of the cycle, the net
+contribution of $X$ to the $\lambda$-slope is $a_{\mathrm{out}}-b_{\mathrm{in}}\in\{-1,0,1\}$,
+and nonzero only when $X$ has two distinct shifts $h$ (width $1$).
+Each ordinary or non-exceptional orbit point has shifts in $\{-1,0\}$
+(width $1$), each exceptional $x_i$ occurs only at shift $0$ (width
+$0$) while its witness $q$ occurs in $\{-1,0\}$ (width $1$), and a long arc $[a,b]$ has $a+2<b+\lambda$, giving width $1$ on $b$
+(shifts $\{0,1\}$) and width $0$ on $a$ (shift $0$), so the sum of
+widths over all vertices is at most $n_0\in\{14,16,19\}$ (in fact at
+most $13$ for $(4,4,4,\mathrm{long})$). Counting $+2$ per run edge gives
+$m_0 v=2n+\sum(a_{\mathrm{out}}-b_{\mathrm{in}})\le 2n+n_0$.
+\end{proof}
+
+\subsection{The interior-point walk restriction and exclusion of \texorpdfstring{$(9/16,4/7)$}{(9/16, 4/7)}}\label{subsec:interior-exclusion}
+
+Continue with $\beta=u/v\in(9/16,4/7)$ in lowest terms, and rescale
+the limiting orientation circle $\R/\Z$ by $v$ to $\R/v\Z$, so
+\[
+  c = 2u-v, \qquad r = v-u, \qquad v = 2r+c.
+\]
+Rotate the circle so that the tight simple cycle of
+Lemma~\ref{lem:tight-cycle}(c) walks on integer positions in
+$\Z/v\Z$: each run edge advances by $c\equiv 2u\pmod v$ (viewed as
+two successive positive advances by $u$), each vertex step changes the
+projected phase by $d\cdot u\pmod v$ with $d\in\{-1,0,1\}$, and other
+edges preserve phase. Because the net number of $+u$ steps is
+$m_0 v>0$ and $\gcd(u,v)=1$, flow conservation forces every directed
+grid link $t-u\to t$ ($t\in\Z/v\Z$) to be traversed positively at
+least once net (counting reverse traversals negatively).
+
+Let $S\subset\Z/v\Z$ be the set of $n$ limiting starts of the run
+edges on the cycle. The $n$ limiting runs $[s_0,s_0+c]$ ($s_0\in S$)
+have pairwise disjoint interiors (as maximal runs on the sequence have
+disjoint interiors), and their endpoints are approached from outside
+by flexible cells.
+
+Call a limiting orientation $t\in\R/v\Z$ \emph{fixed} if some open
+neighborhood of $t$ has all four slots occupied with constant labels
+on every sufficiently late solution along the sequence. In particular,
+every interior point of every selected run is fixed.
+
+\begin{lemma}[Interior-point walk restriction]\label{lem:interior-walk}
+If $t\in\Z/v\Z$ is fixed and $t+u\pmod v$ is interior to a selected
+run, then $t$ must be the right endpoint of a selected run. In
+particular, no grid point $t$ has both $t$ and $t+u$ strictly interior
+to selected runs.
+\end{lemma}
+
+\begin{proof}
+Because the link $t-u\to t$ has net positive traversal, at least one
+positive traversal arrives at $t$. This arrival cannot be the first
+half of a run edge (its second half would end at $t+u$, impossible
+since $t+u$ is strictly interior to a run and runs have disjoint
+interiors). If it is the second half of a run edge, then $t$ is a
+selected run right endpoint, as claimed.
+
+Otherwise the arrival at $t$ is a positive vertex advance
+($d=+1$, from shift $-1$ to $0$, or from $0$ to $+1$ on a long-arc
+end $b$). Thus $t$ is the limiting projection of either: (i)~a
+non-exceptional orbit point $x_i$ with positive incoming interval,
+(ii)~an exceptional witness $q$, (iii)~a long-arc endpoint $b+\lambda$
+(which tends modulo $1$ to the long-arc start $a$, since
+$b-a-s\to 0$), or (iv)~an orbit point $x_i$ with zero incoming
+interval. We rule out all four:
+\begin{itemize}
+  \item In~(i) and~(iii), the limiting point is in $V$ yet arbitrarily
+  close to $C$ (by the shrinking thickening and choice of $a$), so it
+  cannot be fixed (a fixed neighborhood has constant occupied labels
+  and hence fixed distance from $C$ on every occupied sheet).
+  \item In~(ii), $q$ lies in $P$ yet approaches the blank endpoint $b$
+  (where the color is absent), so $t$ cannot be fixed.
+  \item In~(iv), two successive intervals along an orbit cannot both
+  have zero length: by greediness $x_{j+p+1}>x_j+s$ with $j=i$, since
+  $k=3p+1$ gives $x_{i+p+1}=x_{i-2p}+4$, we obtain
+  $x_{i-2p}+4>x_i+s$, i.e., $x_i-x_{i-2p}<4-s<2s$ (as $s>4/3$). Hence
+  $x_{i-p}=x_i-s$ has positive incoming interval. Its limiting
+  projection is $t-r\equiv t+u\pmod v$, which lies strictly inside a
+  selected run and is therefore fixed, contradicting~(i). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[No interior infimum in $(9/16,4/7)$]\label{prop:no-interior}
+There is no $\beta\in(9/16,4/7)$ satisfying the conclusions of
+Lemma~\ref{lem:tight-cycle}(c).
+\end{proposition}
+
+\begin{proof}
+Since $5/9<9/16<\beta=u/v<4/7$, write $a:=4v-7u$; then $c=2u-v$ gives
+\[
+  v = 7c+2a, \qquad u = 4c+a, \qquad 1\le a < c.
+\]
+(Indeed $4v-7u>0$ gives $a\ge 1$, and $9u>5v$ gives $a<c$; in fact
+$16u>9v$ gives $2a<c$, so $c\ge 3$ immediately, since $c\le 2$ would
+force $c=2,a=1$, i.e., $\beta=9/16$.)
+
+Set $h:=r-c+1=2c+a+1\le 3c$. We claim that the circular distance
+between any two distinct starts $s_1,s_2\in S$ lies in $[c,h]$. The
+lower bound $c$ is disjointness of run interiors. For the upper bound,
+any difference in $[u-(c-2),\,u+(c-2)]$ would place an integer
+interior point of one run (at offset $1,\dots,c-1$) at distance $u$
+from an integer interior point of the other, contradicting
+Lemma~\ref{lem:interior-walk}. Together with the negated differences
+$[-u-(c-2),-u+(c-2)]\equiv[r-(c-2),r+(c-2)]$, since $u-r=c$ and
+$c\ge 3$, these forbidden integer ranges overlap (for $c\ge 4$) or are
+adjacent (for $c=3$), excluding the entire integer interval
+$[r-c+2,\,u+c-2]$ of differences modulo $v$ and leaving only circular
+distances $\le r-c+1=h$.
+
+Next, if $n=|S|\ge 4$, all $n$ starts must lie in a single closed arc
+of length $h$: place one start at $0$ and let $A,B\le h$ be the
+distances to the furthest starts on the two sides of $0$; if $A+B>h$,
+then the complementary gap $v-(A+B)$ is also at most $h$ (being the
+distance between those two extreme starts), so the three starts divide
+the circle into three cyclic gaps all at most $h$, hence each at least
+$v-2h=3c-2$. A fourth start inside any of these three gaps would have
+circular distance at least $(3c-2)+c=4c-2>3c\ge h$ from the opposite
+start, a contradiction.
+
+Because disjoint runs of length $c$ inside a closed arc of length $h$
+fit at most $\lfloor h/c\rfloor+1\le 4$ starts, we have $n\le 4$. By
+\eqref{eq:slope-bound}, $v\le 19+2\cdot 4=27$. Since $v=7c+2a$ with $c\ge 3$ and $1\le a<c/2$ (from $u/v>9/16$), the
+only possibility with $v\le 27$ is $c=3,a=1$, namely $(u,v)=(13,23)$
+(with $r=10,h=8$, forcing $n\le\lfloor 8/3\rfloor+1=3$).
+
+Thus $(u,v)=(13,23)$ is the sole remaining case, with $c=3$, $r=10$,
+$h=8$, and $n\le 3$. By \eqref{eq:slope-bound}, $23\le n_0+2n\le n_0+6$,
+forcing $n_0=19$ (the $(7,4,4,4)$ pattern, $\sigma=1$), $m_0=1$ (winding
+one), and $n\in\{2,3\}$.
+
+For each solution on the sequence, define $19$ \emph{modified marks}
+by replacing each exceptional blank right-end mark $x_i$ by its
+forward witness $q$, leaving the other orbit points unchanged. By
+\eqref{eq:demand-count} (with $\sigma=1$), for generic $t$ the total number
+of demanded $V$-lifts across all four colors before extensions equals
+the number of unmodified marks in $(t-r,t)$ minus $1$. Moving an exceptional mark forward from $z\equiv x_i$ to $q$ (with
+$0<q-z<r$ on late solutions since $q-b\to 0$, $b-z<c$, and
+$r-c\ge 2/7$) shifts its length-$r$ contribution interval $(z,z+r)$
+forward by $q-z$, dropping $[z,q]$ and adding coverage only on the
+projection modulo $1$ of the extension $[x_i+s,q-\lambda]$, which is
+disjoint from all other $V$-intervals of that color on the physical
+circle $\R/4\Z$ (before projection) by Lemma~\ref{lem:forward-witness}(c).
+Hence at every generic $t$,
+\begin{equation}\label{eq:mod-marks}
+  \#\{\text{demanded }V\text{-lifts at }t\}
+  \ge \#\{\text{modified marks in }(t-r,t)\}-1.
+\end{equation}
+On the limiting $23$-circle, let $M$ be the multiset of the $19$
+limiting modified marks and $G$ the uniform grid $\Z/23\Z$. Every
+positive vertex advance on the cycle arrives at a distinct indexed
+modified mark (by simplicity of the cycle), and the two halves of each
+run edge $[s_0,s_0+3]$ arrive at $s_0+13$ and $s_0+3$. Since the net
+unit arrivals equal $G$ (winding one), we have the multiset identity
+\[
+  M = G - (S+13) - (S+3) + X, \qquad X\ge 0,\quad |X|=19+2n-23=2n-4,
+\]
+where $X$ consists of unused modified marks and destinations of
+reversed links in their forward direction (i.e., sources of actual
+backward traversals). In particular $n=2$ gives $|X|=0$ and $n=3$ gives
+$|X|=2$.
+
+Now test the open window $(t-10,t)$ at any selected run endpoint $t$.
+Because $t$ is approached from outside by flexible cells (where at
+most $3$ slots suffice, supplying at most $6$ $V$-lifts), passing to
+the limit in \eqref{eq:mod-marks} for strict inclusions gives
+$M((t-10,t))\le 7$. On the other hand, $(t-10,t)$ contains $9$ grid
+points of $G$, and for each $s_0\in S$ the pair $\{s_0+3,s_0+13\}$ has
+forward separation $10$ (and backward separation $13$), so it
+contributes at most $1$ point to $(t-10,t)$---and $0$ points if the
+run $[s_0,s_0+3]$ is incident with $t$ (since one of $s_0+3,s_0+13$
+lies on the boundary $\{t-10,t\}$ and the other outside). If $b\ge 1$
+runs are incident with $t$, we obtain
+\[
+  7 \ge 9 - (n-b) + X((t-10,t)).
+\]
+Since $b\ge 1$ and $n\le 3$, this immediately excludes $n=2$ and
+forces $n=3$, $b=1$ at every endpoint (no two runs touch), and
+$X((t-10,t))=0$ at every endpoint $t$.
+
+Consequently, for each of the two points $x\in X$, the open arc
+$(x,x+10)$ contains no run endpoint, so it must lie entirely inside a
+single gap between consecutive runs (since each run has length $3$).
+The three gaps have positive integer lengths summing to $23-9=14$, so
+at most one gap has length $\ge 10$. Rotate so the first run after
+this big gap starts at $0$, and let $d$ be the start of the third run
+(just before the big gap). The three runs are $[0,3]$, $[s_2,s_2+3]$,
+and $[d,d+3]$ with $4\le s_2\le d-4$, so $8\le d\le 10$ (from
+$23-(d+3)\ge 10$), and $X\subset[d+3,13]$.
+
+Finally, choose an integer $y$ strictly inside the middle run (e.g.,
+$y=s_2+1$, so $5\le y\le d-3<d$) and set $t:=y+10\in\Z/23\Z$. Then
+$t-10=y<d+3$ and $t>13$, so the open window $(t-10,t)$ strictly
+contains both points of $X$, as well as $9$ grid points of $G$ and at
+most $3$ subtracted points. Hence $M((t-10,t))\ge 9-3+2=8$. Because
+all $8$ inclusions are strict, they persist throughout an open
+neighborhood of $t$ on all sufficiently late solutions. By \eqref{eq:mod-marks}, generic orientations in that neighborhood
+have at least $7$ demanded $V$-lifts; by closedness of the finitely
+many $W$ and extended $V$-intervals, at least $7$ $V$-demands hold at
+\emph{every} point of the neighborhood, forcing all four $U$-slots to
+be occupied throughout the neighborhood and hence constant by openness
+of the $U_j$. Thus $t$ is fixed, while $t+13\equiv y\pmod{23}$ is interior to the
+middle run. By Lemma~\ref{lem:interior-walk}, $t$ must be a selected
+run endpoint---impossible since all three selected runs lie in
+$[0,d+3]\subseteq[0,13]$ whereas $15\le t\le d+7\le 17$.
+\end{proof}
+
+\section{The \texorpdfstring{$64$}{64}-sample \texorpdfstring{$2$}{2}-SAT reduction and exclusion of \texorpdfstring{$\beta=9/16$}{beta = 9/16}}\label{sec:sixtyfour}
+
+By Corollary~\ref{cor:infimum} and Proposition~\ref{prop:no-interior},
+if an admissible quadruple exists at $\lambda=4/7$, then there exists
+a sequence of admissible quadruples with $\lambda_\nu\downarrow 9/16$.
+In this section we rescale the physical circle $\R/4\Z$ by $16$ to
+$\R/64\Z$ and the orientation circle $\R/\Z$ to $\R/16\Z$, setting
+\[
+  N=64,\qquad s=23.
+\]
+In these units a right angle is $16$, the angle $\lambda=9/16$ is $9$, and the bound $c$ for the length of blanks is $2$.
+Along $\lambda_\nu\downarrow 9/16$, the scaled step
+$16(2-\lambda_\nu)$ tends to $23$ from below, and
+$16\lambda_\nu\downarrow 9$.
+
+\subsection{Deterministic integer strings and forced right-end extensions}\label{subsec:strings}
+
+Consider the three certificate types of
+Corollary~\ref{cor:three-patterns}: four ordinary orbits ($P=1$),
+three ordinary orbits and one long arc, or three ordinary orbits and
+one seven-point orbit ($P=2$). (In this section we write $P\in\{1,2\}$ for the turn
+count.)
+
+\begin{proposition}[Deterministic $64$-sample strings from $\lambda_\nu\downarrow 9/16$]\label{prop:64-strings}
+If admissible quadruples exist for $\lambda_\nu\downarrow 9/16$, then
+there exist:
+\begin{itemize}
+  \item a choice of one of the three patterns $(4,4,4,\mathrm{long})$,
+  $(4,4,4,4)$, or $(7,4,4,4)$;
+  \item for a long color, a string of $23$ consecutive integer
+  $V$-samples $[a,a+22]\pmod{64}$ with all $22$ internal gap
+  protections;
+  \item for each orbit color of turn count $P\in\{1,2\}$, a cyclic
+  nondecreasing sequence of $k=3P+1$ integer marks $x_i$ on the lift
+  ($x_{i+k}=x_i+64$, ties allowed) satisfying
+  \begin{equation}\label{eq:mark-ineq}
+    x_{i+P}\le x_i+23\le x_{i+P+1},
+  \end{equation}
+  prescribing for that color the disjoint integer $V$-strings
+  \begin{equation}\label{eq:strings}
+    [x_{i+P}+1,\;x_i+23] \pmod{64}
+  \end{equation}
+  (omitting empty strings) together with all internal unit gap
+  protections $[j,j+1]$ between successive samples of the same string;
+  \item for a seven-point color ($P=2$), a subset of at most two
+  extra right-end gap protections $[x_i+23,\,x_i+24]$ at nonempty
+  strings $[x_{i+2}+1,x_i+23]$ whose incoming string
+  $[x_i+1,x_{i-2}+23]$ is empty (adding also the endpoint sample
+  $x_i+24$ to that color's prescribed $V$-samples);
+  \item a full labeling of the $64$ physical integer samples
+  $j\in\Z/64\Z$ by the four colors
+\end{itemize}
+satisfying the following three conditions:
+\begin{enumerate}
+  \item[\textup{(S1)}] \emph{Supply and acyclic precedence:} Every
+  prescribed $V$-sample $j$ of color $c$ has either $j$ or $j-16$
+  labeled $c$. For each orientation gap $k\to k+1$ ($k\in\Z/16\Z$),
+  writing $L,R$ for the four-slot labelings at $k+16a$ and
+  $k+1+16a$ ($a\in\Z/4\Z$), define the precedence graph on changing
+  slots ($L(a)\neq R(a)$) by adding a directed edge $b\to a$ whenever
+  $L(a)\neq L(b)$ and a protected gap on edge $\{a,b\}$ of the
+  $4$-cycle of slots requires color $L(a)$ (so slot $b$ must take
+  color $L(a)$ in $R$ before slot $a$ vacates it). This precedence
+  graph is acyclic.
+  \item[\textup{(S2)}] \emph{No three consecutive nonflexible blanks:}
+  Call gap $k\to k+1$ \emph{flexible} if either $L\neq R$ or at most
+  three slots of $L$ suffice for all protections in that gap (see
+  Proposition~\ref{prop:2sat}). There is
+  no color and no orientation $k\in\Z/16\Z$ for which two consecutive
+  gaps $k\to k+1$ and $k+1\to k+2$ are both nonflexible and leave that
+  color absent on $\{k,k+1,k+2\}$.
+  \item[\textup{(S3)}] \emph{Shifted protections on nonflexible blank
+  pairs:} Whenever gap $k\to k+1$ is nonflexible and omits color $c$,
+  for every common physical lift of $[k,k+1]$ at least one of the two
+  shifted gaps $[k+9,k+10]$ or $[k-9,k-8]$ carries a protection
+  (initial or extra) for color $c$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Pass to a subsequence of $\lambda_\nu\downarrow 9/16$ fixing the
+pattern of Corollary~\ref{cor:three-patterns}, all discrete choices in
+Lemma~\ref{lem:forward-witness}, and convergent endpoints for all
+orbit points $y_i$, long-arc endpoints, and forward witnesses $q$.
+Rotate all solutions by a common angle so that every integer
+$j\in\Z/64\Z$ has fixed positive clearance $\rho>0$ from all finitely
+many limiting orbit points, long-arc endpoints, and shifted witness
+endpoints $q-9$. Pass to a further subsequence along which every
+integer sample $j\in\Z/64\Z$ has a fixed status (occupied by a fixed
+color $c$, or vacant), and complete any vacant integer samples
+arbitrarily to a full labeling of $\Z/64\Z$. Note that every occupied
+integer sample $j$ retains its color on a neighborhood of $j$ by
+openness of $U_c$.
+
+Set $x_i:=\lfloor y_i\rfloor$ for each real orbit point $y_i$ (on a
+late solution with $16(2-\lambda_\nu)=23-\varepsilon$ and
+$\varepsilon\ll\rho$). By clearance $\rho$,
+$\lfloor y_i+23-\varepsilon\rfloor=x_i+23$, so
+$y_{i+P}\le y_i+23-\varepsilon<y_{i+P+1}$ implies
+\eqref{eq:mark-ineq}. Every nonempty integer string \eqref{eq:strings}
+and all its internal unit gaps lie strictly inside the continuous
+$V$-interval $[y_{i+P},y_i+23-\varepsilon]$, extending a fixed
+positive distance $\rho/2$ past both ends; similarly a long arc of
+length $>23-\varepsilon$ contains $23$ consecutive integers and their
+$22$ internal gaps with $\rho/2$ clearance at both ends. Thus all
+initial prescribed $V$-samples and internal protections hold on the
+late solution (with margin $\rho/2$ at each end).
+
+We verify~(S1) for any collection of protections valid on the closed
+gaps of the late solution. Define a directed precedence edge $b\to a$
+between changing slots ($L(a)\neq R(a)$ and $L(b)\neq R(b)$) whenever
+$L(a)\neq L(b)$ and a protected gap on edge $\{a,b\}$ requires color
+$L(a)$. If this graph had a directed cycle, then for every slot $a$ on
+the cycle with predecessor $b$, the required color $L(a)$ on edge
+$\{a,b\}$ cannot be supplied by $b$ at the left endpoint $k$ (since
+$L(b)\neq L(a)$), so slot $a$ must already carry $L(a)$ in the
+original partial labeling before completing vacancies. On the closed
+interval $[k,k+1]$, the set where all cycle slots carry their
+$L$-labels is nonempty (containing $k$), open (by openness of the
+$U_c$), and closed (at any limit point no cycle slot can hold a
+different color by openness and disjointness, so each predecessor $b$
+still fails to supply $L(a)$, forcing $a$ to keep $L(a)$). By
+connectedness, all cycle slots retain their $L$-labels at $k+1$,
+contradicting $L(a)\neq R(a)$.
+
+Similarly, if a gap $k\to k+1$ is nonflexible (with $L=R$ and all four
+slots of $L$ essential for the gap's protections), then all four
+labels of $L$ are already forced in the original solution throughout
+the closed gap $[k,k+1]$, and in fact throughout
+$[k-\rho/2,\,k+1+\rho/2]$ by the same argument, because every protection holds with margin $\rho/2$ at both ends. Therefore, two
+consecutive nonflexible gaps $k\to k+1\to k+2$ omitting color $c$
+would force the same four labels throughout $[k-\rho/2,\,k+2+\rho/2]$,
+producing a blank of color $c$ of length $\ge 2+\rho>16(2\lambda_\nu-1)$,
+contradicting Lemma~\ref{lem:short-blanks}. This proves~(S2).
+
+Finally, we construct the extra protections inductively to satisfy~(S3).
+Start with only the initial internal protections (all holding on the
+actual closed gaps with $\rho/2$ clearance). Suppose inductively that
+all currently selected protections hold on the actual closed gaps with
+$\rho/2$ clearance, and that some nonflexible gap $[k,k+1]$ omits
+color $c$ while, on some common lift, neither shifted gap $[k+9,k+10]$
+nor $[k-9,k-8]$ currently has color $c$'s protection. Then $[k-\rho/2,\,k+1+\rho/2]$
+is truly blank for color $c$ (so $c$ is not a long color).
+
+We claim first that $k-9$ belongs to an initial string \eqref{eq:strings}
+of color $c$. Associate to each integer outside color $c$'s initial
+strings an obstacle $[j,j]$, and to each unit gap lacking an initial
+protection an obstacle $[j,j+1]$. Note that no three obstacles can
+have each next obstacle's right end at most the previous obstacle's
+left end plus $23$: assigning to an obstacle with left end $z$ the
+unique index $i$ with $x_{i-1}<z\le x_i$, the next obstacle cannot
+have left end $>x_{i+P}$ (else it would lie inside
+$[x_{i+P}+1,x_i+23]$, impossible), so three steps advance the index by
+at most $3P<3P+1$. Now if $k-9$ were outside the initial strings, the
+three obstacles
+\[
+  [k-9,\,k-9],\qquad [k+9,\,k+10],\qquad [k+32,\,k+32]
+\]
+would form such a prohibited triple: $[k+9,k+10]$ lacks an initial
+protection, $k+32$ is blank (same orientation as $k$), and
+$(k+10)-(k-9)=19\le 23$, $(k+32)-(k+9)=23\le 23$,
+$(k-9+64)-(k+32)=23\le 23$.
+
+Hence $k-9$ belongs to an initial string \eqref{eq:strings} of color
+$c$, while the gap $[k-9,k-8]$ lacks an initial protection. Therefore
+$k-9$ is the \emph{right end} $x_i+23$ of that string, so $x_i+32=k$.
+On this lift, the actual shifted point $z=y_i+32$ satisfies
+$k<z<k+1$ (since $x_i=\lfloor y_i\rfloor$ and clearance avoids
+integers), placing $z$ strictly inside the actual blank component
+$[a,b]\supset[k-\rho/2,\,k+1+\rho/2]$ of color $c$. Because the outgoing string $[x_{i+P}+1,x_i+23]$ is nonempty
+(containing $k-9$), the real outgoing interval is positive, so $i$ is
+an exceptional blank right-end mark of Lemma~\ref{lem:forward-witness}.
+Thus its incoming real interval has zero length (and hence its
+incoming integer string is empty), and Lemma~\ref{lem:forward-witness}(c)
+guarantees that the extended interval $[y_{i+P},q-16\lambda_\nu]\subset V_c$
+satisfies $q-16\lambda_\nu>b-16\lambda_\nu\ge(k+1+\rho/2)-(9+\varepsilon)>k-8$.
+Because the limiting shifted witness $q-9$ has clearance at least
+$\rho$ from every integer by our initial rotation, on late solutions
+$q-16\lambda_\nu$ stays at distance at least $\rho/2$ from every
+integer, whence $q-16\lambda_\nu\ge k-8+\rho/2$. Thus the extended
+interval $[y_{i+P},q-16\lambda_\nu]\subset V_c$ covers
+$[k-9,\,k-8]$ with the full margin $\rho/2$ at both ends, preserving
+the exact inductive hypothesis when we add the protection $[k-9,k-8]$
+(and endpoint $k-8$). Each
+distinct addition consumes a distinct exceptional blank right-end mark
+of Lemma~\ref{lem:forward-witness}(b), so no additions can occur for
+ordinary colors ($P=1$), and at most $2(P-1)=2$ additions occur for
+the seven-point color ($P=2$). When no unserved nonflexible blank pair
+remains, (S1)--(S3) all hold.
+\end{proof}
+
+\subsection{\texorpdfstring{$2$}{2}-SAT encoding of fixed string profiles}\label{subsec:2sat}
+
+Fix a pattern of prescribed $V$-samples and gap protections (including
+any chosen $0,1,$ or $2$ right-end extensions on the seven-point
+color, with both endpoints of every protected gap prescribed in $V$).
+
+\begin{proposition}[Reduction to $2$-SAT]\label{prop:2sat}
+For fixed prescribed $V$-samples and gap protections on $\Z/64\Z$,
+conditions~\textup{(S1)--(S3)} of Proposition~\ref{prop:64-strings}
+imply satisfiability of the following $2$-SAT formula on the $256$
+Boolean variables $X(j,c)$ ($j\in\Z/64\Z$, $c\in\{0,1,2,3\}$), where
+$X(j,c)$ asserts that physical sample $j$ carries color $c$ (only this implication is used below, not its converse):
+\begin{enumerate}
+  \item[\textup{(1)}] \emph{At-most-one and $V$-demands:} For each
+  $j\in\Z/64\Z$ and $c_1<c_2$, $\neg X(j,c_1)\vee\neg X(j,c_2)$. For
+  each prescribed $V$-sample $j$ of color $c$,
+  $X(j,c)\vee X(j-16,c)$.
+  \item[\textup{(2)}] \emph{Acyclic precedence:} In each orientation
+  gap $k\to k+1$ ($k\in\Z/16\Z$), a protection over $k+16a$ requires
+  its color on edge $\{a-1,a\}$ of the $4$-cycle of slots $a\in\Z/4\Z$.
+  Whenever either
+  \begin{itemize}
+    \item one edge $\{a-1,a\}$ requires two distinct colors (imposing
+    $X(k+16b,c)=X(k+1+16b,c)$ for both endpoints $b\in\{a-1,a\}$ and
+    every color $c$), or
+    \item one required color can be selected on each of the four edges
+    so that neighboring selected colors differ around the $4$-cycle
+    (imposing $X(k+16b,c)=X(k+1+16b,c)$ for all four slots
+    $b\in\Z/4\Z$ and every color $c$).
+  \end{itemize}
+  \item[\textup{(3)}] \emph{Flexibility formula $F_k$:} In gap
+  $k\to k+1$, call color $c$ \emph{active} if at least one protection
+  requires $c$ there. For an active color $c$, define a condition
+  $H_c(k)$ (whether one slot of $L$ suffices for $c$'s required edges
+  in gap $k$):
+  \begin{itemize}
+    \item $H_c(k)=\mathrm{true}$ if $c$ requires only one edge;
+    \item $H_c(k)=X(k+16a,c)$ if $c$ requires two adjacent edges
+    meeting at slot $a$;
+    \item $H_c(k)=\mathrm{false}$ if $c$ requires two opposite edges
+    or at least three edges.
+  \end{itemize}
+  Define $F_k$ as $\mathrm{true}$ if $\le 1$ colors are active,
+  $\mathrm{false}$ if $4$ colors are active, $\bigwedge_c H_c(k)$ if
+  $3$ colors are active, and $H_{c_1}(k)\vee H_{c_2}(k)$ if $2$ colors
+  $c_1,c_2$ are active. Then $F_k$ simplifies to a conjunction of at
+  most two single literals (or a constant).
+  \item[\textup{(4)}] \emph{Blank-block clauses:} For each gap $k$
+  with $<4$ active colors, if some inactive color $c$ and some common
+  lift of $[k,k+1]$ lacks both shifted protections $[k\pm 9,k\pm 9+1]$
+  of color $c$, require $F_k$. For each consecutive pair of gaps
+  $k,k+1\pmod{16}$ both having $<4$ active colors, require
+  $F_k\vee F_{k+1}$ (expanded by distributivity into at most four
+  binary clauses).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let a full labeling of $\Z/64\Z$ satisfy~(S1)--(S3); clearly it
+satisfies~(1).
+
+For~(2): if an edge $\{a-1,a\}$ requires two distinct colors
+$c_1\neq c_2$, its two slots must supply $c_1,c_2$ separately at both
+$k$ and $k+1$; swapping them creates a directed $2$-cycle in the
+precedence graph, violating~(S1). If four edges have cyclically
+alternating required colors $c_0,c_1,c_2,c_3$, each of the four slots
+can serve at most one of its two incident edges (as those two colors
+differ), so there are only two valid bijections matching edges to
+incident slots (clockwise or counterclockwise around the $4$-cycle);
+changing direction between $k$ and $k+1$ creates a directed $4$-cycle
+in the precedence graph, violating~(S1). Hence all forced equalities
+in~(2) hold.
+
+For~(3): on a gap $k\to k+1$ passing~(S1), we verify that the gap is
+flexible if and only if at the left endpoint $k$, at most three slots
+of $L$ suffice for all protections in gap $k$. When $L=R$, this is the
+definition. When $L\neq R$, acyclicity of the precedence graph gives a changing
+slot $a$ with no incoming edge $b\to a$ (so slot $a$ can be vacated
+first before any other slot changes). A neighboring slot $b$ that does not change causes no obstruction either: if the protected edge $\{a,b\}$ required
+$L(a)\neq L(b)$, then at $k+1$ neither of the two slots would supply $L(a)$, contradicting the prescribed $V$-sample there. Therefore the remaining
+three slots of $L$ already cover all protections of gap $k$. Next,
+each active color $c$ needs either $1$ or $2$ slots of $L$ (three
+slots always contain an opposite pair covering the $4$-cycle), and
+needs only $1$ slot precisely when $H_c(k)$ holds. Because distinct
+colors occupy disjoint slots, the minimum number of slots of $L$
+needed across all active colors is the sum of the individual minima,
+which is $\le 3$ precisely when $F_k$ holds. To see why $F_k$
+simplifies to a conjunction of at most two single literals (or
+constants):
+\begin{itemize}
+  \item With $2$ active colors $c_1,c_2$, the only nontrivial case is
+  $H_{c_1}=X(k+16a_1,c_1)$ and $H_{c_2}=X(k+16a_2,c_2)$. If
+  $a_1=a_2$ or $a_1\equiv a_2+2\pmod 4$, then $\neg H_{c_1}\wedge\neg H_{c_2}$
+  would force both $c_1$ and $c_2$ to occupy the same two neighbors of
+  $a_1$, impossible; so $H_{c_1}\vee H_{c_2}=\mathrm{true}$. If $a_1$
+  and $a_2$ are adjacent, the shared edge $\{a_1,a_2\}$ requires both
+  $c_1$ and $c_2$, so $c_1$ occupies $a_1$ iff $c_2$ occupies $a_2$,
+  giving $H_{c_1}=H_{c_2}$ and $H_{c_1}\vee H_{c_2}=H_{c_1}$.
+  \item With $3$ active colors and three variable $H_c$, if two share
+  the same vertex $a$ then $H_{c_1}\wedge H_{c_2}=\mathrm{false}$ (two
+  colors cannot occupy $a$); otherwise two of the three vertices are
+  adjacent, making their two $H$-variables equivalent as above, so the
+  conjunction of three collapses to at most two.
+\end{itemize}
+Furthermore, whenever $F_k$ is false (nonflexible gap), $L=R$ and all
+four slots are essential for the active colors, so the colors present
+on $\{k,k+1\}$ are \emph{precisely} the active colors. Hence any
+inactive color is absent on $\{k,k+1\}$; by~(S3) it must have a
+shifted protection on every lift, justifying the first clause of~(4).
+Finally, if two consecutive gaps $k,k+1$ both have $<4$ active colors
+and both are nonflexible, their shared sample $k+1$ forces the exact
+same four-slot assignment (and hence the same missing inactive color)
+across $\{k,k+1,k+2\}$, contradicting~(S2) and justifying $F_k\vee F_{k+1}$.
+\end{proof}
+
+\subsection{Exact profile bijection, \texorpdfstring{$W$}{W}-uniqueness, and hand enumeration}\label{subsec:counts}
+
+\begin{proposition}[Bijection, uniqueness from $W$, and exact counts]\label{prop:profile-counts}
+At $N=64,s=23$, set $d:=3s-N=5$, $k:=3P+1$, and $H:=ks-NP$ (so
+$H=28$ for $P=1$ and $H=33$ for $P=2$).
+\begin{enumerate}
+  \item[\textup{(a)}] The map $e_i:=23-(x_{i+P}-x_i)$ ($i\in\Z/k\Z$)
+  gives a bijection between mark sequences satisfying \eqref{eq:mark-ineq}
+  modulo physical translation and cyclic weak compositions
+  $(e_0,\dots,e_{k-1})$ (read in orbit-permutation order $i\mapsto i+P$, which is a single cycle since $\gcd(P,k)=1$,
+  modulo cyclic rotation) satisfying
+  \begin{equation}\label{eq:comp-cond}
+    e_i\ge 0,\qquad \sum_{i=0}^{k-1}e_i = H,\qquad e_i+e_{i+P}\ge 5.
+  \end{equation}
+  The inverse recovers the consecutive mark gaps by
+  $x_{i+1}-x_i=e_{i+1}+e_{i+1+P}+e_{i+1+2P}-5$.
+  \item[\textup{(b)}] For a fixed type $P\in\{1,2\}$, the $64$-bit
+  indicator $W_j$ of initially prescribed $V$-samples \eqref{eq:strings}
+  uniquely determines the sorted marks $x_i$ and hence all initial
+  internal gap protections.
+  \item[\textup{(c)}] Modulo physical rotation on $\Z/64\Z$, there are
+  \emph{exactly} $788$ ordinary ($P=1$) orbit profiles and
+  \emph{exactly} $73{,}672$ seven-point ($P=2$) orbit profiles.
+  Moreover, in any feasible $(7,4,4,4)$ configuration, the seven-point
+  profile must have minimum $U$-sample capacity
+  $\mu_{\mathrm{tot}}:=\sum_{k=0}^{15}\mu(k)\le 22$, where
+  $\mu(k)\in\{0,1,2\}$ is the minimum number of $U$-slots at
+  orientation $k$ needed to cover its prescribed $V$-samples.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(a)} By \eqref{eq:mark-ineq}, $e_i=23-(x_{i+P}-x_i)\ge 0$ is
+precisely the number of integers in the string \eqref{eq:strings}, and
+$\sum e_i=23k-64P=H$. Since $x_{i+2P}-x_i=46-(e_i+e_{i+P})$ and
+$x_{i+k}-x_{i+2P}=x_{i+2P+(P+1)}-x_{i+2P}\ge 23$ (by the right-hand
+inequality of \eqref{eq:mark-ineq} at index $i+2P$), we obtain
+$64-(46-e_i-e_{i+P})\ge 23$, i.e., $e_i+e_{i+P}\ge 5$. Conversely,
+given \eqref{eq:comp-cond}, define
+$g_i:=e_{i+1}+e_{i+1+P}+e_{i+1+2P}-5\ge 0$ (since $e_{i+1}+e_{i+1+P}\ge 5$
+and $e_{i+1+2P}\ge 0$). Then $\sum_{i=0}^{k-1}g_i=3H-5k=64$, and
+summing $P$ consecutive gaps $g_i,\dots,g_{i+P-1}$ uses each of the
+indices $i+1,\dots,i+3P$ once, that is, every index other than $i$ (since $k=3P+1$), giving $H-e_i-5P=23-e_i$ (as $H-5P=23$ for both
+$P\in\{1,2\}$).
+Hence $x_{i+P}-x_i=23-e_i\le 23$, and
+$x_{i+P+1}-x_i=(23-e_i)+g_{i+P}=23+e_{i+P+1}+e_{i+2P+1}-5\ge 23$,
+recovering \eqref{eq:mark-ineq} even when marks coincide.
+
+\emph{(b)} Let $n_j$ be the multiplicity of $x_i+1\equiv j\pmod{64}$.
+Because the strings \eqref{eq:strings} are pairwise disjoint,
+including cancelling empty strings gives $W_j-W_{j-1}=n_j-n_{j-23}$
+for all $j\in\Z/64\Z$. Since $\gcd(23,64)=1$, these $64$ differences
+together with $\sum_j n_j=k$ determine $n_j$ uniquely, hence determine
+the sorted marks $x_i$ and all internal protections uniquely.
+
+\emph{(c)} \emph{Ordinary count ($P=1,k=4,H=28,d=5$).} Count ordered
+quadruples $(e_0,e_1,e_2,e_3)$ of nonnegative integers summing to $28$
+with all four adjacent sums $\ge 5$. Two opposite adjacent pairs
+cannot both have sum $\le 4$ (since $28>8$). By inclusion--exclusion
+on the four adjacent pairs (with two overlapping forbidden pairs
+sharing middle entry $j\in\{0,\dots,4\}$ having $(5-j)^2$ choices for
+its two neighbors, determining the fourth entry $\ge 28-8>0$), the
+ordered count is
+\[
+  \binom{31}{3} - 4\sum_{t=0}^4(t+1)(29-t) + 4\sum_{j=0}^4(5-j)^2
+  = 4495 - 4\cdot 395 + 4\cdot 55 = 3135.
+\]
+Under cyclic rotation of order $4$, rotation by $2$ fixes the
+$28/2+1=15$ alternating words $(a,14-a,a,14-a)$ (all satisfying
+$a+(14-a)=14\ge 5$), and rotations by $1$ and $3$ each fix the single
+constant word $(7,7,7,7)$. By Burnside's lemma, the number of cyclic
+classes is $(3135+15+1+1)/4=788$.
+
+\emph{Seven-point count ($P=2,k=7,H=33,d=5$).} Call a term
+\emph{large} if it is $\ge 5$, and \emph{small} otherwise. Let $L$ be
+the number of large terms ($1\le L\le 6$, since $7\cdot 4<33<7\cdot 5$).
+Write each small term as $4-a$ with deficit $a\in\{0,1,2,3,4\}$; two
+adjacent small terms have sum $\ge 5$ iff their deficits satisfy
+$a+b\le 3$. Let $B_j(z)=\sum_{a=0}^4 F_{j,a}(z)$ enumerate ordered
+valid runs of $j$ small terms by total deficit, with $B_0=1$,
+$F_{1,a}=z^a$, and $F_{j+1,a}=z^a\sum_{b=0}^{3-a}F_{j,b}$. Explicitly,
+\begin{align*}
+  B_1(z) &= 1+z+z^2+z^3+z^4,\\
+  B_2(z) &= 1+2z+3z^2+4z^3,\\
+  B_3(z) &= 1+3z+6z^2+10z^3+6z^4+3z^5+z^6,\\
+  B_4(z) &= 1+4z+10z^2+20z^3+22z^4+18z^5+10z^6,
+\end{align*}
+while $F_{4,a}(1)=(30,26,19,10,0)$ and $F'_{4,a}(1)=(90,98,84,50,0)$
+give $F_{5,a}(1)=(85,75,56,30,0)$ and
+$F'_{5,a}(1)=(322,347,300,180,0)$, whence $B_5(1)=246$,
+$B'_5(1)=1149$, and $B_6(1)=4\cdot 85+3\cdot 75+2\cdot 56+30=707$.
+
+For a given $L$ and total small deficit $D_s$, the $L$ large terms
+have sum $33-(4(7-L)-D_s)=5L+(D_s+5-L)$, so writing each large term as
+$5+y_r$ ($y_r\ge 0$) gives $\binom{D_s+4}{L-1}$ choices. Since $7$ is
+prime and $7\nmid 33$, no cyclic word has a nontrivial rotational
+stabilizer. Distinguishing a large term and dividing by $L$ gives
+exact counts through the linear functional $Q_L(z^{D_s}):=\binom{D_s+4}{L-1}$
+applied to the run-length polynomials (sum of $L$ ordered run lengths
+equals $7-L$), shown in Table~\ref{tab:sev-counts}; their sum is
+$73{,}672$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rllr@{}}
+\toprule
+$L$ & Run-length polynomial (divided by $L$) & Term-by-term $Q_L$ values & Total \\
+\midrule
+$1$ & $B_6$ & $707$ & $707$ \\
+$2$ & $B_5+B_4B_1+B_3B_2$ & $2133+4160+2700$ & $8{,}993$ \\
+$3$ & $B_4+2B_3B_1+B_2^2+B_2B_1^2$ & $2330+11370+2900+11875$ & $28{,}475$ \\
+$4$ & $B_3+3B_2B_1+B_1^3$ & $1212+9960+18375$ & $29{,}547$ \\
+$5$ & $B_2+2B_1^2$ & $196+5670$ & $5{,}866$ \\
+$6$ & $B_1$ & $1+6+21+56$ & $84$ \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Total canonical seven-point profiles}} & $\mathbf{73{,}672}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact hand enumeration of the $73{,}672$ canonical seven-point orbit classes at $N=64,s=23$.}
+\label{tab:sev-counts}
+\end{table}
+
+Finally, at each orientation $k\in\Z/16\Z$, each occupied $U$-slot
+supplies at most $2$ of the $4$ physical $V$-lifts over $k$. For every
+ordinary color ($H=28$ prescribed $V$-samples across the $16$
+orientations), $\sum_{k=0}^{15}\mu_{\mathrm{ord}}(k)\ge\lceil 28/2\rceil=14$.
+Since the four colors occupy disjoint $U$-slots at every orientation
+$k$, we have $\sum_{c=0}^3\mu_c(k)\le 4$ for every $k\in\Z/16\Z$,
+summing over $k$ to $\sum_{c=0}^3\mu_{\mathrm{tot}}(c)\le 64$. Thus
+three ordinary colors use at least $3\cdot 14=42$ physical $U$-slots,
+forcing $\mu_{\mathrm{tot}}\le 64-42=22$ for the seven-point color
+(even before adding any right-end extension, which can only increase
+$\mu_{\mathrm{tot}}$).
+\end{proof}
+
+\subsection{Exhaustive \texorpdfstring{$2$}{2}-SAT exclusion and completion of Theorem~\ref{thm:main-four}}\label{subsec:exhaustion}
+
+\begin{proposition}[Exclusion by a finite search, computer-assisted]\label{prop:64-exhaustion}
+Across all three patterns of Proposition~\ref{prop:64-strings} at
+$N=64,s=23$, fix the distinguished color (the long arc, the first
+ordinary orbit, or the seven-point orbit) at rotation $0$. Let its profile run over the single long arc, over all
+$788$ ordinary classes, or over the seven-point classes with
+$\mu_{\mathrm{tot}}\le 22$ (Proposition~\ref{prop:profile-counts}(c); these are $37{,}322$ of the $73{,}672$ classes, counted by computer),
+respectively. Let the other three colors run over all $788$ ordinary classes
+and all $64$ physical rotations, and in the pattern $(7,4,4,4)$ take every subset of $0,1,$ or $2$ admissible right-end
+extensions. Then the $256$-variable $2$-SAT formula of
+Proposition~\ref{prop:2sat} never has a satisfying assignment:
+\begin{enumerate}
+  \item[\textup{(i)}] $(4,4,4,\mathrm{long})$: there is no solution;
+  \item[\textup{(ii)}] $(4,4,4,4)$: there is no solution;
+  \item[\textup{(iii)}] $(7,4,4,4)$: there is no solution. In particular,
+  counting unordered triples (with repetition) of distinct
+  $W$-rotations of the $788$ ordinary profiles paired with one
+  canonical representative of each of the $37{,}322$
+  capacity-admissible seven-point profiles (fixed at rotation $0$),
+  exactly $174{,}176$ base combinations satisfy per-orientation
+  $U$-slot capacity together with clauses~\textup{(1)--(2)} of
+  Proposition~\ref{prop:2sat} (at-most-one, $V$-demands, and acyclic
+  precedence) before adding extensions, and none survives the full
+  $2$-SAT system of Proposition~\ref{prop:2sat} for any tuple of
+  $0,1,$ or $2$ extensions.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By a computer search, see Remark~\ref{rem:verify}. In the pattern $(4,4,4,4)$, the first orbit may be taken as one with the smallest capacity
+$\mu_{\mathrm{tot}}$ of the four, and then $\mu_{\mathrm{tot}}\le 64/4=16$ for it.
+\end{proof}
+
+\begin{remark}[How the search was checked]\label{rem:verify}
+The search was carried out by two programs. Both use the clauses of
+Proposition~\ref{prop:2sat}, and they share a part of the code that generates these clauses. The first program treats all three
+patterns. It allows up to two right-end extensions from any nonempty string of the seven-point color, which is a weaker condition than the one
+in Proposition~\ref{prop:64-strings}, and it finds no solution. It reproduces the counts $788$ and
+$73{,}672$, which are proved by hand above, and it gives the numbers $37{,}322$ and $174{,}176$. The second program treats the patterns $(4,4,4,4)$ and
+$(7,4,4,4)$, with the extensions exactly as in Proposition~\ref{prop:64-strings}. It enumerates the profiles
+by the bijection of Proposition~\ref{prop:profile-counts}(a), and it prunes the search and solves the $2$-SAT problems in a different way. It
+finds no solution either, and it gives the same numbers $37{,}322$ and $174{,}176$. So the pattern $(4,4,4,\mathrm{long})$ was
+treated by the first program only. As a test in the opposite direction, the analogous
+$2$-SAT problem on the grid of $28$ points (with the bound $1$ for the length of blanks and
+flexibility required on every gap with a missing color) was set up for prescribed samples that come from the sets of
+Section~\ref{sec:positive}, sampled at the half-integers $k+\frac{1}{2}$
+for $h<1/12$. There a solution must exist, and it was found and verified directly. This tests the basic clauses and not the rules for
+the extensions, which occur only on the grid of $64$ points. Propositions~\ref{prop:64-strings} to~\ref{prop:profile-counts} specify the search completely, so that it can be repeated independently. With pruning by the capacity at each orientation, the search
+takes a few minutes on a multi-core desktop processor.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-four}]
+Section~\ref{sec:positive} proves
+$\Delta_4(\varphi)\ge(\varphi-360^\circ/7)/9$ for all
+$\varphi\in(360^\circ/7,90^\circ]$. Conversely, assume for
+contradiction that an admissible quadruple exists at $\lambda=4/7$. By
+Corollary~\ref{cor:infimum} and Proposition~\ref{prop:no-interior},
+its infimum $\beta$ must equal $9/16$, so admissible quadruples exist
+for a sequence $\lambda_\nu\downarrow 9/16$.
+Propositions~\ref{prop:64-strings} and~\ref{prop:2sat} then produce a
+satisfying assignment to the $64$-sample $2$-SAT formula for one of
+the three patterns of Corollary~\ref{cor:three-patterns},
+contradicting Proposition~\ref{prop:64-exhaustion}. Hence no
+admissible quadruple exists at $\lambda=4/7$, and
+Proposition~\ref{prop:upper-slope}(b) yields $\Delta_4(\varphi)=0$ for
+all $0<\varphi\le 360^\circ/7$ and
+$\Delta_4(\varphi)\le\varphi-360^\circ/7$ for all
+$360^\circ/7<\varphi\le 90^\circ$.
+\end{proof}
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
